@@ -18,4 +18,4 @@ There are several optional arguments you can pass to the tool on start:
 ### Examples
 `java -jar Synchronizer.jar` 
 
-`java -jar Synchronizer.jar -config ../config.properties -start 2018-12-01 -end 2018-12-10T12-30-00`
+`java -jar Synchronizer.jar -config ../config.properties -start 2018-12-01 -end 2018-12-10T12:42:42.420`
