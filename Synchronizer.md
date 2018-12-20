@@ -13,7 +13,7 @@ There are several optional arguments you can pass to the tool on start:
 | `-config path/to/config.properties` | config.properties | path to the config file |
 | `-start DateString` | 1970-01-01 | the earliest date to start looking for missing entries. Hast to start with a date, can have a time. This string will be passed to the Nightscout instance directly. All [ISO 8601](https://de.wikipedia.org/wiki/ISO_8601) dates without timezone information should work. |
 | `-end DateString` | current date and time | the latest date to stop looking for missing entries. Same format as start |
-| `-batchSize n` | 100 | how many entries should be fetched at once | 
+| `-batchsize n` | 100 | how many entries should be fetched at once | 
 
 ### Examples
 `java -jar Synchronizer.jar` 
