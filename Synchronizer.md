@@ -10,10 +10,10 @@ There are several optional arguments you can pass to the tool on start:
 
 |Argument|Default|Description|
 |--------|-------|-----------|
-| `-config path/to/config.properties` | config.properties | path to the config file |
-| `-start DateString` | 1970-01-01 | the earliest date to start looking for missing entries. Hast to start with a date, can have a time. This string will be passed to the Nightscout instance directly. All [ISO 8601](https://de.wikipedia.org/wiki/ISO_8601) dates without timezone information should work. |
-| `-end DateString` | none | the latest date to stop looking for missing entries. Same format as start. If left empty the tool will synchronize everything newer then the start date. |
-| `-batchsize n` | 100 | how many entries should be fetched at once | 
+| `-config path/to/config.properties` | config.properties | Path to the config file |
+| `-start DateString` | 1970-01-01 | The earliest date to start looking for missing entries. Hast to start with a date, can have a time. This string will be passed to the Nightscout instance directly. All [ISO 8601](https://de.wikipedia.org/wiki/ISO_8601) dates without timezone information should work. |
+| `-end DateString` | none | The latest date to stop looking for missing entries. Same format as start. If left empty the tool will synchronize everything newer than the start date. |
+| `-batchsize n` | 100 | How many entries should be fetched at once. The tool will read this many entries from the first Nightscout instance, compare them to the second, and then repeat until no more entries can be found. | 
 
 ### Examples
 `java -jar Synchronizer.jar` 
