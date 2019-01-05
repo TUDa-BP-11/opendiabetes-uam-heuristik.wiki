@@ -2,7 +2,7 @@ The synchronizer is a command line tool to synchronize entries and treatments be
 
 ### Config
 
-The tool will look for a `config.properties` file which should specify the locations of the two Nightscout instances and their API secrets. The config.properties.default file in the resources directory contains all needed keys and can be copied to your desired location.
+The tool will look for a `config.properties` file which should specify the locations of the two Nightscout instances and their API secrets. The `config.properties.default` file in the resources directory contains all needed keys and can be copied to your desired location. The `read.*` keys specify the NS instance from which data will be read and the `write.*` keys specify the NS instance where missing keys will be synchronized to.
 
 ### Arguments
 
