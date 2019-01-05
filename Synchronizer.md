@@ -19,3 +19,12 @@ There are several optional arguments you can pass to the tool on start:
 `java -jar Synchronizer.jar` 
 
 `java -jar Synchronizer.jar -config ../config.properties -start 2018-12-01 -end 2018-12-10T12:42:42.420`
+
+### Compiling
+The following modules need to be compiled in the given order to create a Synchronizer.jar (ant targets: `full`):
+1. OpenDiabertesVault-Engine
+2. OpenDiabetes-Parser
+3. OpenDiabetes-NSApi
+4. OpenDiabetes-Synchronizer
+
+Alternatively you can execute the ant target `Synchronizer` from the main build.xml file. The new Synchronizer.jar can be found in the `dist` directory of the Synchronizer module.
