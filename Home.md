@@ -16,14 +16,11 @@ The modules will be explained in detail on the following pages:
 
 ## Ant
 Ant version 1.10.3 or newer is needed to execute the tests included in this project. If you just want to compile the project, Ant 1.9.x is sufficient.
+
 Ant can be downloaded [here](https://ant.apache.org/bindownload.cgi).
 
 ### Netbeans
-To update Ant for Netbeans, first exit Netbeans and locate its installation directory. We will call this directory `{INSTALL_DIR}`. Open `{INSTALL_DIR}/extide/ant` and replace the `lib`, `bin` and `etc` directories with the new versions that you just downloaded. Make a backup beforehand, if you want to switch back at a later point. Start Netbeans.
-
-Next to add JUnit to Ants classpath go to `Tools` -> `Options` -> `Java` and in the `Ant` tab in the `Classpath` section press `Add JAR/ZIP`. Navigate to where you have cloned this project to and select all files in the `lib/junit` directory. Press Apply and Ok. Netbeans is now able to run all tests included in this project.
+To set the correct Ant version in Netbeans, go to `Tools` -> `Options`, open the `Java` tab and select the `Ant` tab. Check that you are using the correct version of Ant. If not you can change it here. Next, in the `Classpath` section, press `Add JAR/ZIP`. Navigate to where you have cloned this project to and select all files in the `lib/junit` directory. Press Apply and Ok. Netbeans is now able to run all tests included in this project.
 
 ### IntelliJ IDEA
-To update Ant for IntelliJ IDEA, first exit IntelliJ and locate its installation directory. We will call this directory `{INSTALL_DIR}`. Open `{INSTALL_DIR}/lib/ant` and replace the `lib` directory with the new versions that you just downloaded. Make a backup beforehand, if you want to switch back at a later point. Start IntelliJ.
-
-Next to add JUnit to Ants classpath, open the `Ant Build` toolbar. If no builds are shown here, you have to add them first by right clicking the appropriate build.xml file and using `Add as Ant Build File`. In the Ant Build toolbar right click on the build you want to modify and select `Properties`. In the `Additional Classpath` tab press `Add`. Navigate to where you have cloned this project to and select all files in the `lib/junit` directory. Press Ok. IntelliJ is now able to run all tests included in this project.
+To set the correct Ant version in IntelliJ, open the `Ant Build` toolbar. If no builds are shown here, you have to add them first by right clicking the appropriate build.xml file and using `Add as Ant Build File`. In the Ant Build toolbar right click on the build you want to modify and select `Properties`. In the `Execution` tab check that you are using the correct version of Ant. If not you can change it here. Next, in the `Additional Classpath` tab, press `Add`. Navigate to where you have cloned this project to and select all files in the `lib/junit` directory. Press Ok. IntelliJ is now able to run all tests included in this project.
