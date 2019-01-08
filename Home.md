@@ -7,10 +7,10 @@ The global build.xml ant file contains targets for all modules which will automa
 Additionally, each module has its own build script which contain multiple targets but generally should contain at least the following (WIP!):
 * `clean` - cleans the output and build directories.
 * `init` - initializes the output and build directories.
-* `main` - **default target**, compiles the sourcecode and creates a jar containing the compiled classes and all needed libraries in the `out` directory.
+* `main` - **default target**, compiles the sourcecode and creates a jar containing the compiled classes and all needed libraries.
 * `full` - cleans everything, unjars the libraries, compiles the sourcecode, runs all tests and creates a jar containing the compiled classes and all needed libraries.
 * `test` - compiles and runs the tests.
-* `unjar` - unjars all libraries into the `bin` directory.
+* `unjar` - unjars all libraries.
 * `compress` - compresses the compiled classes into a jar archive.
 
 The modules will be explained in detail on the following pages:
