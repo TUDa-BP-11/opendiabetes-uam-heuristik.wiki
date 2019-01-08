@@ -30,8 +30,7 @@ To set the correct Ant version in IntelliJ, open the `Ant Build` toolbar. If no 
 
 ## Tests and your Nightscout instance - environment variables
 Most tests need a working Nightscout instance to run successfully. If you want to run tests locally you can simply set the following environment variables:
-* `NS_HOST`: host of your NS instance
-* `NS_PORT`: port of your NS instance
+* `NS_HOST`: Your NS instance (scheme: `http(s)://your-host.com:1234`)
 * `NS_APISECRET`: API-Secret of your NS instance
 
 Travis uses [encrypted environment variables](https://docs.travis-ci.com/user/environment-variables/#defining-encrypted-variables-in-travisyml) to set these variables before executing ant. The variables are defined in the `.travis.yml` file.
