@@ -16,6 +16,7 @@ Additionally, each module has its own build script which contain multiple target
 The modules will be explained in detail on the following pages:
 * [Nightscout API](https://github.com/TUDa-BP-11/opendiabetes-uam-heuristik/wiki/NS-Api)
 * [Synchronizer](https://github.com/TUDa-BP-11/opendiabetes-uam-heuristik/wiki/Synchronizer)
+* [Algorithm](https://github.com/TUDa-BP-11/opendiabetes-uam-heuristik/wiki/Algorithm)
 
 ## Ant
 Ant version 1.10.3 or newer is needed to execute the tests included in this project. If you just want to compile the project, Ant 1.9.x is sufficient.
