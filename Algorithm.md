@@ -48,3 +48,16 @@ Reads data from disk. Data has to be provided in three files formatted the same 
 ## Algorithms
     WIP!
 ### Demo
+
+## Examples
+`java -jar Algo.jar -data nightscout -host https://mynightscouthost.com:1234 -secret mysecret -algo foo`
+
+Reads data from the last 30 minutes from the given Nightscout instance and passes it to the _foo_ algorithm.
+
+`java -jar Algo.jar -data nightscout -config ../config.properties -algo bar`
+
+Reads data from a Nightscout instance specified in the _config.properties_ file in the parent directory and passes it to the _bar_ algorithm.
+
+`java -jar Algo.jar -data files -base /home/me/nightscoutexport -latest 2019-01-10T15:00 -oldest 2019-01-10T14:00 -algo demo`
+
+Reads data from disk with the base directory _/home/me/nightscoutexport_ and passes all data in the timespan of 14:00 to 15:00 from January 10, 2019 to the _demo_ algorithm.
