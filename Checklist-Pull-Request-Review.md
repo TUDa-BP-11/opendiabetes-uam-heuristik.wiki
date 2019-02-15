@@ -31,6 +31,9 @@ This is a checklist for all pull request reviews into the master branch.
 * All public methods are tested
   * all methods, that are not getters and setters, have to be tested
     * exceptions to this rule have to be explained in detail
+* Methods which have no restrictions on their arguments are tested with all possible arguments
+  * if an exhaustive test of all arguments is not possible, the arguments are randomized over the entire range of possible arguments
+* Methods which have restrictions on their arguments are tested for appropriate error messages or exceptions if they are executed with invalid arguments
 
 ## Design Patterns
 ### Strategy Pattern
