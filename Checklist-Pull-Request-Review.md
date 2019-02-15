@@ -18,6 +18,8 @@ This is a checklist for all pull request reviews into the master branch.
 * Modularity is kept
   * no cyclic references between modules are introduced
   * design patterns are applied (see below)
+    * main module: Strategy Pattern for algorithms and dataproviders
+    * nsapi module: Template Method Pattern for parsers
 * Style and Layout
   * package and class names make sense, method names are self explanatory but short
   * easy to read and understand
@@ -33,7 +35,12 @@ This is a checklist for all pull request reviews into the master branch.
 ## Design Patterns
 ### Strategy Pattern
 * The two strategy interfaces are:
-  * Algorithm
-  * Dataprovider
+  * `Algorithm`
+  * `Dataprovider`
 * The strategy implementations exclusively use their interface methods for communication with other classes
 * The main program does not execute methods on conrete implementations of the strategy but only methods of the strategy interfaces (with the exception of the constructors)
+
+### Template Method Pattern
+* The template interfaces are:
+  * `Parser<T>`
+    * method: `T parse(String)`
