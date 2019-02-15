@@ -1,4 +1,4 @@
-This is a checklist for all pull request reviews.
+This is a checklist for all pull request reviews into the master branch.
 
     WIP!
 
@@ -32,5 +32,8 @@ This is a checklist for all pull request reviews.
 
 ## Design Patterns
 ### Strategy Pattern
-* The Algorithms and Dataproviders exclusively use their interface methods for communication with other classes
-* WIP
+* The two strategy interfaces are:
+  * Algorithm
+  * Dataprovider
+* The strategy implementations exclusively use their interface methods for communication with other classes
+* The main program does not execute methods on conrete implementations of the strategy but only methods of the strategy interfaces (with the exception of the constructors)
