@@ -6,27 +6,77 @@ The NSApi.jar takes several arguments that change its behaviour. It can be used 
 ## Arguments
 Arguments are parsed with the [JSAP Framework](http://www.martiansoftware.com/jsap/). They can have a long and a short version, the long version is more then one character and is always prefixed by two dashes (`--`), the short version is always one character and is prefixed by one dash (`-`). Arguments can either be Options that take more information or switches that enable or disabe something. Short arguments can be combined in any order - provided that at most one of them is an Option (as opposed to a Switch) and it's the last one in the list: `-vdh https://mydomain.tld:1234 -s mysecret` is the same as `-v -d -h https://mydomain.tld:1234 -s mysecret`
 
-### Nightscout Host
-| Short | Long | Type | Required | Default |
-|-|-|-|-|-|
-| `-h` | `--host` | Option | no | |
+### Nightscout
+These arguments tell the program how to connect to your Nightscout server.
+
+#### Host
+| Short | Long | Type | Default |
+|-|-|-|-|
+| `-h` | `--host` | Option | |
 
 Specifies your Nightscout server location with protocol and port: `https://mydomain.tld:1234`
 
-### Nightscout API secret
-| Short | Long | Type | Required | Default |
-|-|-|-|-|-|
-| `-s` | `--secret` | Option | no | |
+#### API secret
+| Short | Long | Type | Default |
+|-|-|-|-|
+| `-s` | `--secret` | Option | |
 
 Specifies your Nightscout API secret
 
-### Debug
-| Short | Long | Type | Required | Default |
-|-|-|-|-|-|
-| `-d` | | Switch | no | disabled |
+### Actions
+These arguments tell the program what it actually should do.
+
+#### Status
+| Short | Long | Type | Default |
+|-|-|-|-|
+| | `--status` | Switch | |
+
+Prints the status of your Nightscout server and exits.
+
+#### File
+| Short | Long | Type | Default |
+|-|-|-|-|
+| `-f` | `--file` | Option | |
+
+Specifies the path to a file. Has to be combined with the Post or the Get option and behaves differently depending on which you use. Represents your data source if used with the Post option or your data target if used with the Get option.
+
+#### Post
+| Short | Long | Type | Default |
+|-|-|-|-|
+| `-p` | `--post` | Option | `all` |
+
+Uploads data to your Nightscout instance. You can specify what type of data should be uploaded:
+* `cgm` - blood glucose entries
+* `bolus` - bolus treatments
+* `meal` - meal treatments
+* `basal` - basal treatments
+* `all` - all data
+
+Has to be combined with the File option.
+
+#### Get
+| Short | Long | Type | Default |
+|-|-|-|-|
+| `-g` | `--get` | Option | `all` |
+
+Downloads data from your Nightscout instance.
+
+### Debugging
+Helpful for debugging unexcpected behaviour.
+
+#### Verbose
+| Short | Long | Type | Default |
+|-|-|-|-|
+| `-v` | | Switch | disabled |
+
+Enables verbose output.
+
+#### Debug
+| Short | Long | Type | Default |
+|-|-|-|-|
+| `-d` | | Switch | disabled |
 
 Enables debug mode. Prints exception stack traces to STDERR. If combined with the verbose switch prints the stack trace of the cause of the exception.
-
 
 # Library usage
 ## Example
