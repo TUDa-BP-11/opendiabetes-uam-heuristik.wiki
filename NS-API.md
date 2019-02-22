@@ -62,7 +62,7 @@ Has to be combined with the File option.
 Downloads data from your Nightscout instance.
 
 ### Debugging
-Helpful for debugging unexcpected behaviour.
+Helpful for debugging unexpected behaviour.
 
 #### Verbose
 | Short | Long | Type | Default |
