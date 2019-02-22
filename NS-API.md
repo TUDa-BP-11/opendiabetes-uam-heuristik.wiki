@@ -76,7 +76,7 @@ Enables verbose output.
 |-|-|-|-|
 | `-d` | | Switch | disabled |
 
-Enables debug mode. Prints exception stack traces to STDERR. If combined with the verbose switch prints the stack trace of the cause of the exception.
+Enables debug mode. Prints exception stack traces to STDERR.
 
 # Library usage
 ## Example
