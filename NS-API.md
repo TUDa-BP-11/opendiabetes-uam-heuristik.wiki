@@ -52,14 +52,35 @@ Uploads data to your Nightscout instance. You can specify what type of data shou
 * `basal` - basal treatments
 * `all` - all data
 
-Has to be combined with the File option.
+Types are not case sensitive and it's also possible to specify multiple types as a comma seperated list: `cgm,bolus` or `"CGM, Bolus"`. Has to be combined with the File option.
 
 #### Get
 | Short | Long | Type | Default |
 |-|-|-|-|
 | `-g` | `--get` | Option | `all` |
 
-Downloads data from your Nightscout instance.
+Downloads data from your Nightscout instance. Same types as the Post option. Has to be combined with the File option.
+
+#### Overwrite
+| Short | Long | Type | Default |
+|-|-|-|-|
+| `-o` | `--overwrite` | Switch| false |
+
+Overwrites existing files when downloading with the Get option.
+
+#### Latest
+| Short | Long | Type | Default |
+|-|-|-|-|
+| | `--latest` | Option | now |
+
+The latest date and time to load data for. Has to be used in combination with the Get option. ISO-8601 formatted date and time.
+
+#### Oldest
+| Short | Long | Type | Default |
+|-|-|-|-|
+| | `--oldest` | Option | `1970-01-01T00:00:00.000Z` |
+
+The latest date and time to load data for. Has to be used in combination with the Get option. ISO-8601 formatted date and time.
 
 ### Debugging
 Helpful for debugging unexpected behaviour.
