@@ -82,6 +82,14 @@ The latest date and time to load data for. Has to be used in combination with th
 
 The latest date and time to load data for. Has to be used in combination with the Get option. ISO-8601 formatted date and time.
 
+### Tuning
+#### Merge Window
+| Short | Long | Type | Default |
+|-|-|-|-|
+| | `--merge-window` | Option | `60` |
+
+Sets the maximum amount of seconds two entries can be apart from on another for them to be considered the same entry. This only applies when exporting treatments, as meal and bolus treatments are internally treated as two different treatments but can be merged as one treatment with both carbs and insulin information before exporting.
+
 ### Debugging
 Helpful for debugging unexpected behaviour.
 
