@@ -80,7 +80,7 @@ The latest date and time to load data for. Has to be used in combination with th
 |-|-|-|-|
 | | `--oldest` | Option | `1970-01-01T00:00:00.000Z` |
 
-The latest date and time to load data for. Has to be used in combination with the Get option. ISO-8601 formatted date and time.
+The oldest date and time to load data for. Has to be used in combination with the Get option. ISO-8601 formatted date and time.
 
 ### Tuning
 #### Merge Window
@@ -89,6 +89,13 @@ The latest date and time to load data for. Has to be used in combination with th
 | | `--merge-window` | Option | `60` |
 
 Sets the maximum amount of seconds two entries can be apart from one another for them to be considered the same entry. This only applies when exporting treatments, as meal and bolus treatments are internally treated as two different treatments but can be merged as one treatment with both carbs and insulin information before exporting.
+
+#### Batch Size
+| Short | Long | Type | Default |
+|-|-|-|-|
+| | `--batch-size` | Option | `100` |
+
+Defines how many entries should be loaded at once when downloading data from the Nightscout server. Only takes effect when combined with the Get option.
 
 ### Debugging
 Helpful for debugging unexpected behaviour.
