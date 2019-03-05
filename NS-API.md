@@ -10,16 +10,16 @@ Arguments are parsed with the [JSAP Framework](http://www.martiansoftware.com/js
 These arguments tell the program how to connect to your Nightscout server.
 
 #### Host
-| Short | Long | Type | Default | Required |
-|-|-|-|-|-|
-| `-h` | `--host` | Option | | *true* |
+| Short | Long | Type | Required |
+|-|-|-|-|
+| `-h` | `--host` | Option | *true* |
 
 Specifies your Nightscout server location with protocol and port: `https://mydomain.tld:1234`
 
 #### API secret
-| Short | Long | Type | Default | Required |
-|-|-|-|-|-|
-| `-s` | `--secret` | Option | | *true* |
+| Short | Long | Type | Required |
+|-|-|-|-|
+| `-s` | `--secret` | Option | *true* |
 
 Specifies your Nightscout API secret
 
