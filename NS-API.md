@@ -10,16 +10,16 @@ Arguments are parsed with the [JSAP Framework](http://www.martiansoftware.com/js
 These arguments tell the program how to connect to your Nightscout server.
 
 #### Host
-| Short | Long | Type | Default |
-|-|-|-|-|
-| `-h` | `--host` | Option | |
+| Short | Long | Type | Default | Required |
+|-|-|-|-|-|
+| `-h` | `--host` | Option | | *true* |
 
 Specifies your Nightscout server location with protocol and port: `https://mydomain.tld:1234`
 
 #### API secret
-| Short | Long | Type | Default |
-|-|-|-|-|
-| `-s` | `--secret` | Option | |
+| Short | Long | Type | Default | Required |
+|-|-|-|-|-|
+| `-s` | `--secret` | Option | | *true* |
 
 Specifies your Nightscout API secret
 
@@ -64,7 +64,7 @@ Downloads data from your Nightscout instance. Same types as the Post option. Has
 #### Overwrite
 | Short | Long | Type | Default |
 |-|-|-|-|
-| `-o` | `--overwrite` | Switch| false |
+| `-o` | `--overwrite` | Switch| `false` |
 
 Overwrites existing files when downloading with the Get option.
 
