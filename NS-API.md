@@ -73,14 +73,14 @@ Overwrites existing files when downloading with the Get option.
 |-|-|-|-|
 | | `--latest` | Option | now |
 
-The latest date and time to load data for. Has to be used in combination with the Get option. ISO-8601 formatted date and time.
+The latest point in time to load data for. ISO-8601 formatted date and time. Can be used with both the Get and the Post option.
 
 #### Oldest
 | Short | Long | Type | Default |
 |-|-|-|-|
 | | `--oldest` | Option | `1970-01-01T00:00:00.000Z` |
 
-The oldest date and time to load data for. Has to be used in combination with the Get option. ISO-8601 formatted date and time.
+The oldest date and time to load data for. ISO-8601 formatted date and time. Can be used with both the Get and the Post option.
 
 ### Tuning
 #### Merge Window
@@ -96,7 +96,7 @@ Set to 0 or negative to disable merging.
 |-|-|-|-|
 | | `--batch-size` | Option | `100` |
 
-Defines how many entries should be loaded at once when downloading data from the Nightscout server. Only takes effect when combined with the Get option.
+Defines how many entries should be downloaded or uploaded at once when sending GET or POST requests to the Nightscout server.
 
 ### Debugging
 Helpful for debugging unexpected behaviour.
