@@ -1,6 +1,6 @@
 The synchronizer module provides utility to synchronize two Nightscout instances. It reads objects from one instance of Nightscout and compares them via their date field to a second Nightscout instance. All objects that are found missing in the second instance will be uploaded there.
 
-In theory all objects that are available via an Nightscout API endpoint can be synchronized, as long as they are returned as an array of JSON objects which contain a date field. You can specify the data that should be synchronized with the [Data](#data) argument.
+In theory all objects that are available via a Nightscout API endpoint can be synchronized, as long as they are returned as an array of JSON objects which contain a date field. You can specify the data that should be synchronized with the [Data](#data) argument.
 
 The following data types are tested:
 * CGM (api endpoint `/entries`, using `dateString`)
@@ -57,7 +57,7 @@ Specifies the API secret for the write host.
 |-|-|-|-|
 | | `--data` | Option | `entries:dateString`, `treatments:created_at`, `devicestatus:created_at` |
 
-Defines what data will be synchronized. Can be declared multiple times. Specifies a Nightscout API path that supports GET and POST requests and returns an array of JSON objects. Default date field is 'created_at', but can be overwritten by appending a colon (`:`) and the name of the date field to the api path.
+Defines what data will be synchronized. Can be declared multiple times. Specifies a Nightscout API path that supports GET and POST requests and returns an array of JSON objects. The default date field is `created_at`, but it can be overwritten by appending a colon (`:`) and the name of the date field to the api path.
 
 #### Latest
 | Short | Long | Type | Default |
