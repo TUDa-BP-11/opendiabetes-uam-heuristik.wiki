@@ -1,32 +1,96 @@
-The synchronizer is a command line tool to synchronize entries and treatments between two Nightscout instances. It reads all entries and treatments from one instance of Nightscout and compares them via the date field of the entry to a second Nightscout instance. All entries that are found missing in the second instance will be uploaded there.
+The synchronizer module provides utility to synchronize two Nightscout instances. It reads objects from one instance of Nightscout and compares them via their date field to a second Nightscout instance. All objects that are found missing in the second instance will be uploaded there.
 
-Since Nightscout returns entries in descending order the tool will actually synchronize in "reverse" order from newest to oldest. Without any arguments the synchronization will start from the current time und synchronize everything until the start of the unix epoch, 01/01/1970.
+The following datatypes are supported currently:
+* CGM (api endpoint `/entries`)
+* Treatments (api endpoint `/treatments`)
+* Device Status (api endpoint `/devicestatus`)
 
-### Config
+## How it works
+The Synchronizer uses the [DataCursor](../NS-API#DataCursor) from the NSApi module to allow synchronizing large data sets with a small memory profile. Since Nightscout always returns data ordered by the date field of the object in descending order, the synchronizer creates two cursors that iterate through the read and write instance. An object is declared missing in the write instance if the write cursor points to an object whos date field is older then the current object in the read cursor. Objects in the write instance that are missing in the read instance are ignored (That means if the write cursor points to an object whos date field is younger than the current object in the read cursor, it is skipped).
 
-The tool will look for a `config.properties` file which should specify the locations of the two Nightscout instances and their API secrets. The `config.properties.default` file in the resources directory contains all needed keys and can be copied to your desired location. The `read.*` keys specify the NS instance from which data will be read and the `write.*` keys specify the NS instance where missing keys will be synchronized to.
+All missing objects will then be stripped of their `_id` field to prevent collisions in the MongoDB Server of the write instance. This can be turned off by the (With IDs)[#with-ids] argument.
 
-### Arguments
+Main usage of the synchronizer module is as a commandline tool, but it is also possible to use it as a Java library.
 
-There are several optional arguments you can pass to the tool on start:
+# Commandline usage
+The Synchronizer.jar takes several arguments that change its behaviour.
 
-|Argument|Default|Description|
-|--------|-------|-----------|
-| `-config path/to/config.properties` | config.properties | Path to the config file |
-| `-end DateString` | now | The latest date to start looking for missing entries. Hast to start with a date, can have a time. This string will be passed to the Nightscout instance directly. All [ISO 8601](https://de.wikipedia.org/wiki/ISO_8601) dates without timezone information should work. If left empty the tool will synchronize everything older then the current date and time. |
-| `-start DateString` | 1970-01-01 | The oldest date to stop looking for missing entries. Same format as end |
-| `-batchsize n` | 100 | How many entries should be fetched at once. The tool will read this many entries from the first Nightscout instance, compare them to the second, and then repeat until no more entries can be found. | 
+## Arguments
+Arguments are parsed the same way as in the [NSApi module](../NS-API#Arguments).
 
-### Examples
-`java -jar Synchronizer.jar` 
+### Nightscout
+These arguments tell the program how to connect to the Nightscout servers.
 
-`java -jar Synchronizer.jar -config ../config.properties -start 2018-12-01 -end 2018-12-10T12:42:42.420`
+#### Read Host
+| Short | Long | Type | Required |
+|-|-|-|-|
+| `-h` | `--read-host` | Option | *true* |
 
-### Compiling
-The following modules need to be compiled in the given order to create a Synchronizer.jar (ant targets: `full`):
-1. OpenDiabertesVault-Engine
-2. OpenDiabetes-Parser
-3. OpenDiabetes-NSApi
-4. OpenDiabetes-Synchronizer
+Specifies the Nightscout server location where data will be read from. Has to include protocol and port: `https://mydomain.tld:1234`
 
-Alternatively you can execute the ant target `Synchronizer` from the main build.xml file. The new Synchronizer.jar can be found in the `dist` directory of the Synchronizer module.
+#### Read API secret
+| Short | Long | Type | Required |
+|-|-|-|-|
+| `-s` | `--read-secret` | Option | *true* |
+
+Specifies the API secret for the read host.
+
+#### Write Host
+| Short | Long | Type | Required |
+|-|-|-|-|
+| `-h` | `--write-host` | Option | *true* |
+
+Specifies the Nightscout server location where data will be written to. Has to include protocol and port: `https://mydomain.tld:1234`
+
+#### Write API secret
+| Short | Long | Type | Required |
+|-|-|-|-|
+| `-s` | `--write-secret` | Option | *true* |
+
+Specifies the API secret for the write host.
+
+### Tuning
+#### Latest
+| Short | Long | Type | Default |
+|-|-|-|-|
+| | `--latest` | Option | current date and time |
+
+The latest point in time to synchronize data. ISO-8601 formatted date and time.
+
+#### Oldest
+| Short | Long | Type | Default |
+|-|-|-|-|
+| | `--oldest` | Option | `1970-01-01T00:00:00.000Z` |
+
+The oldest point in time to synchronizer data. ISO-8601 formatted date and time.
+
+#### Batch Size
+| Short | Long | Type | Default |
+|-|-|-|-|
+| | `--batch-size` | Option | `100` |
+
+Defines the buffer size of the used DataCursors.
+
+#### With IDs
+| Short | Long | Type | Default |
+|-|-|-|-|
+| | `--with-ids` | Switch | disabled *(ids will be stripped)* |
+
+With this option *enabled* the `_id` field of objects will *not* be stripped before uploading them to the write server.
+
+### Debugging
+Helpful for debugging unexpected behaviour.
+
+#### Verbose
+| Short | Long | Type | Default |
+|-|-|-|-|
+| `-v` | | Switch | disabled |
+
+Enables verbose output.
+
+#### Debug
+| Short | Long | Type | Default |
+|-|-|-|-|
+| `-d` | | Switch | disabled |
+
+Enables debug mode. Prints exception stack traces to STDERR.
