@@ -71,7 +71,7 @@ Overwrites existing files when downloading with the Get option.
 #### Latest
 | Short | Long | Type | Default |
 |-|-|-|-|
-| | `--latest` | Option | now |
+| | `--latest` | Option | current date and time |
 
 The latest point in time to load data for. ISO-8601 formatted date and time. Can be used with both the Get and the Post option.
 
@@ -80,7 +80,7 @@ The latest point in time to load data for. ISO-8601 formatted date and time. Can
 |-|-|-|-|
 | | `--oldest` | Option | `1970-01-01T00:00:00.000Z` |
 
-The oldest date and time to load data for. ISO-8601 formatted date and time. Can be used with both the Get and the Post option.
+The oldest point in time to load data for. ISO-8601 formatted date and time. Can be used with both the Get and the Post option.
 
 ### Tuning
 #### Merge Window
