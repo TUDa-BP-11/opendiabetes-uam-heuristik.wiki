@@ -8,7 +8,7 @@ The following datatypes are supported currently:
 ## How it works
 The Synchronizer uses the [DataCursor](../NS-API#DataCursor) from the NSApi module to allow synchronizing large data sets with a small memory profile. Since Nightscout always returns data ordered by the date field of the object in descending order, the synchronizer creates two cursors that iterate through the read and write instance. An object is declared missing in the write instance if the write cursor points to an object whos date field is older then the current object in the read cursor. Objects in the write instance that are missing in the read instance are ignored (That means if the write cursor points to an object whos date field is younger than the current object in the read cursor, it is skipped).
 
-All missing objects will then be stripped of their `_id` field to prevent collisions in the MongoDB Server of the write instance. This can be turned off by the (With IDs)[#with-ids] argument.
+All missing objects will then be stripped of their `_id` field to prevent collisions in the MongoDB Server of the write instance. This can be turned off by the [With IDs](#with-ids) argument.
 
 Main usage of the synchronizer module is as a commandline tool, but it is also possible to use it as a Java library.
 
