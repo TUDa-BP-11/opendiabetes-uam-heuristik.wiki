@@ -1,9 +1,11 @@
 The synchronizer module provides utility to synchronize two Nightscout instances. It reads objects from one instance of Nightscout and compares them via their date field to a second Nightscout instance. All objects that are found missing in the second instance will be uploaded there.
 
-The following datatypes are supported currently:
-* CGM (api endpoint `/entries`)
-* Treatments (api endpoint `/treatments`)
-* Device Status (api endpoint `/devicestatus`)
+In theory all objects that are available via an Nightscout API endpoint can be synchronized, as long as they are returned as an array of JSON objects which contain a date field. You can specify the data that should be synchronized with the [Data](#data) argument.
+
+The following data types are tested:
+* CGM (api endpoint `/entries`, using `dateString`)
+* Treatments (api endpoint `/treatments`, using `created_at`)
+* Device Status (api endpoint `/devicestatus`, using `created_at`)
 
 ## How it works
 The Synchronizer uses the [DataCursor](NS-API#DataCursor) from the NSApi module to allow synchronizing large data sets with a small memory profile. Since Nightscout always returns data ordered by the date field of the object in descending order, the synchronizer creates two cursors that iterate through the read and write instance. An object is declared missing in the write instance if the write cursor points to an object whos date field is older then the current object in the read cursor. Objects in the write instance that are missing in the read instance are ignored (That means if the write cursor points to an object whos date field is younger than the current object in the read cursor, it is skipped).
@@ -49,7 +51,14 @@ Specifies the Nightscout server location where data will be written to. Has to i
 
 Specifies the API secret for the write host.
 
-### Tuning
+### Actions
+#### Data
+| Short | Long | Type | Default |
+|-|-|-|-|
+| | `--data` | Option | `entries:dateString`, `treatments:created_at`, `devicestatus:created_at` |
+
+Defines what data will be synchronized. Can be declared multiple times. Specifies a Nightscout API path that supports GET and POST requests and returns an array of JSON objects. Default date field is 'created_at', but can be overwritten by appending a colon (`:`) and the name of the date field to the api path.
+
 #### Latest
 | Short | Long | Type | Default |
 |-|-|-|-|
@@ -64,6 +73,7 @@ The latest point in time to synchronize data. ISO-8601 formatted date and time.
 
 The oldest point in time to synchronizer data. ISO-8601 formatted date and time.
 
+### Tuning
 #### Batch Size
 | Short | Long | Type | Default |
 |-|-|-|-|
