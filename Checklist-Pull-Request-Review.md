@@ -6,11 +6,11 @@ This is a checklist for all pull request reviews into the master branch.
 * Travis CI Build successfull
 * Coverity Scan executed
 * Scope is appropriate
-  * if more than one feature is merged by this pull request, they have to be inseparable
+  * if more than one feature is merged by this pull request, they have to be logically connected
 * Module is appropriate
   * the changes are applied in the lowest possible place on the hierarchy list of modules
 * Access is appropriate
-  * all methods and classes have the most restrictive access possible (private < protected < package < public)
+  * all fields, methods and classes have the most restrictive access possible (private < protected < package < public)
 * Documentation is complete
   * all methods that are not private have appropriate JavaDoc
     * private methods should be documented if the method name does not immediately explain the methods purpose
