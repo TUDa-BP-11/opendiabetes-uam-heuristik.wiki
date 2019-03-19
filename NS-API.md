@@ -128,5 +128,8 @@ The following example will connect to a Nightscout server locatet on your local 
         }
     }
 
+## DataCursor
+The DataCursor class can be used to iterate through nightscout data by lazily loading more objects during the iteration. The cursor is initialized with a latest and oldest point in time and will load all objects it can find between the two date times. It uses an internal buffer to load more data when needed. Nightscout always returns data in descending order sorted by date, so the cursor walks from the latest point in time to the oldest point. Any Nightscout api path that returns an array of JSON data when receiving a GET request can be used, as long as the returned objects contain a field that describes their date.
+
 ## Available methods
 WIP
