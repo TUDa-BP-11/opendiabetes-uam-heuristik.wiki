@@ -1,4 +1,9 @@
-The implentation to access your Nightscout server is located in the "NSApi" module. It can be used both as an commandline tool and as a library for other java projects. 
+The implentation to access your Nightscout server is located in the "NSApi" module. It can be used both as an commandline tool and as a library for other java projects.
+
+* [Commandline Usage](#commandline-usage)
+  * [Arguments](#arguments)
+  * [Examples](#examples)
+* [Library Usage](#library-usage)
 
 # Commandline usage
 The NSApi.jar takes several arguments that change its behaviour. It can be used to download data from Nightscout and save it to a file, to load data from a file and upload it to Nightscout, and more.
@@ -114,6 +119,29 @@ Enables verbose output.
 | `-d` | | Switch | disabled |
 
 Enables debug mode. Prints exception stack traces to STDERR.
+
+## Examples
+In the following examples replace `Synchronizer.jar` with the actual name of your .jar file.
+
+    java -jar Synchronizer.jar
+
+Prints an argument explanation
+
+    java -jar Synchronizer.jar -h https://host1.tld:1234 -s mysecret -H https://host2.tld:1337 -s myothersecret
+
+Compares entries, treatments and device status from host1 to host2 and uploads all missing objects to host2
+
+    java -jar Synchronizer.jar -h https://host1.tld:1234 -s mysecret -H https://host2.tld:1337 -s myothersecret --diff
+
+Compares entries, treatments and device status from host1 to host2 and exports all missing objects to entries.missing.json, treatments.missing.json and devicestatus.missing.json in the current directory.
+
+    java -jar Synchronizer.jar -h https://host1.tld:1234 -s mysecret -H https://host2.tld:1337 -s myothersecret --data entries:dateString
+
+Compares entries from host1 to host2 using the dateString field of the entries. Uploads any missing entries to host2.
+
+    java -jar Synchronizer.jar -h https://host1.tld:1234 -s mysecret -H https://host2.tld:1337 -s myothersecret --data treatments --data uam
+
+Compares treatments and unannounced meals from host1 to host2 using the created_at field (the default field). Uploads any missing objects to host2.
 
 # Library usage
 ## Example
