@@ -73,6 +73,27 @@ The latest point in time to synchronize data. ISO-8601 formatted date and time.
 
 The oldest point in time to synchronizer data. ISO-8601 formatted date and time.
 
+#### Diff
+| Short | Long | Type | Default |
+|-|-|-|-|
+| | `--diff` | Switch | false |
+
+With this enabled all missing objects are exported to a file instead of being uploaded to the target instance. The name and location of the file can be modifield with the File argument.
+
+#### File
+| Short | Long | Type | Default |
+|-|-|-|-|
+| `-f` | `--file` | Option | `missing.json` |
+
+Sets the path and name of the file where missing objects will be exported to. Only effective with the Diff argument. The actual filename will be constructed from the given filename and the api path of the object. With default argements entries will be exported to `entries.missing.json`, treatments will be exported to `treatments.missing.json` and so on. If this option is used the path is kept intact so specifying `path/to/myfile.json` will result in `path/to/entries.myfile.json`, `path/to/treatments.myfile.json` and so on.
+
+#### Overwrite
+| Short | Long | Type | Default |
+|-|-|-|-|
+| `-o` | `--overwrite` | Switch| `false` |
+
+Overwrites existing files when using the Diff option.
+
 ### Tuning
 #### Batch Size
 | Short | Long | Type | Default |
