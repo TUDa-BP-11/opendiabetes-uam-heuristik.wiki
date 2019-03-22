@@ -1,3 +1,11 @@
+---
+* [Commandline Usage](#commandline-usage)
+  * [Arguments](#arguments)
+  * [Examples](#examples)
+* [Library Usage](#library-usage)
+
+---
+
 The synchronizer module provides utility to synchronize two Nightscout instances. It reads objects from one instance of Nightscout and compares them via their date field to a second Nightscout instance. All objects that are found missing in the second instance will be uploaded there.
 
 In theory all objects that are available via a Nightscout API endpoint can be synchronized, as long as they are returned as an array of JSON objects which contain a date field. You can specify the data that should be synchronized with the [Data](#data) argument.
@@ -125,3 +133,31 @@ Enables verbose output.
 | `-d` | | Switch | disabled |
 
 Enables debug mode. Prints exception stack traces to STDERR.
+
+## Examples
+In the following examples replace `Synchronizer.jar` with the actual name of your .jar file.
+
+    java -jar Synchronizer.jar
+
+Prints an argument explanation
+
+    java -jar Synchronizer.jar -h https://host1.tld:1234 -s mysecret -H https://host2.tld:1337 -s myothersecret
+
+Compares entries, treatments and device status from host1 to host2 and uploads all missing objects to host2
+
+    java -jar Synchronizer.jar -h https://host1.tld:1234 -s mysecret -H https://host2.tld:1337 -s myothersecret --diff
+
+Compares entries, treatments and device status from host1 to host2 and exports all missing objects to entries.missing.json, treatments.missing.json and devicestatus.missing.json in the current directory.
+
+    java -jar Synchronizer.jar -h https://host1.tld:1234 -s mysecret -H https://host2.tld:1337 -s myothersecret --data entries:dateString
+
+Compares entries from host1 to host2 using the dateString field of the entries. Uploads any missing entries to host2.
+
+    java -jar Synchronizer.jar -h https://host1.tld:1234 -s mysecret -H https://host2.tld:1337 -s myothersecret --data treatments --data uam
+
+Compares treatments and unannounced meals from host1 to host2 using the created_at field (the default field). Uploads any missing objects to host2.
+
+# Library Usage
+The synchronizer module consists out of two classes and the Main class. The `Synchronizer` and `Synchronizable` classes can be used as a java library.
+
+    WIP!
