@@ -1,11 +1,3 @@
----
-* [Commandline Usage](#commandline-usage)
-  * [Arguments](#arguments)
-  * [Examples](#examples)
-* [Library Usage](#library-usage)
-
----
-
 The synchronizer module provides utility to synchronize two Nightscout instances. It reads objects from one instance of Nightscout and compares them via their date field to a second Nightscout instance. All objects that are found missing in the second instance will be uploaded there.
 
 In theory all objects that are available via a Nightscout API endpoint can be synchronized, as long as they are returned as an array of JSON objects which contain a date field. You can specify the data that should be synchronized with the [Data](#data) argument.
@@ -15,7 +7,14 @@ The following data types are tested:
 * Treatments (api endpoint `/treatments`, using `created_at`)
 * Device Status (api endpoint `/devicestatus`, using `created_at`)
 
-## How it works
+#### Table of contents
+* [Function](#function)
+* [Commandline Usage](#commandline-usage)
+  * [Arguments](#arguments)
+  * [Examples](#examples)
+* [Library Usage](#library-usage)
+
+# Function
 The Synchronizer uses the [DataCursor](NS-API#DataCursor) from the NSApi module to allow synchronizing large data sets with a small memory profile. Since Nightscout always returns data ordered by the date field of the object in descending order, the synchronizer creates two cursors that iterate through the read and write instance. An object is declared missing in the write instance if the write cursor points to an object whos date field is older then the current object in the read cursor. Objects in the write instance that are missing in the read instance are ignored (That means if the write cursor points to an object whos date field is younger than the current object in the read cursor, it is skipped).
 
 All missing objects will then be stripped of their `_id` field to prevent collisions in the MongoDB Server of the write instance. This can be turned off by the [With IDs](#with-ids) argument.
