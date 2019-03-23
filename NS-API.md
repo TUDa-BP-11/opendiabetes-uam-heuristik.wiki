@@ -1,5 +1,6 @@
 The implentation to access your Nightscout server is located in the "NSApi" module. It can be used both as an commandline tool and as a library for other java projects.
 
+#### Table of contents
 * [Commandline Usage](#commandline-usage)
   * [Arguments](#arguments)
   * [Examples](#command-examples)
@@ -53,7 +54,7 @@ Specifies the path to a file. Has to be combined with the Post or the Get option
 | `-p` | `--post` | Option | `all` |
 
 Uploads data to your Nightscout instance. You can specify what type of data should be uploaded:
-* `cgm` - blood glucose entries
+* `cgm` - continuous glucose measurements
 * `bolus` - bolus treatments
 * `meal` - meal treatments
 * `basal` - basal treatments
@@ -124,7 +125,27 @@ Enables debug mode. Prints exception stack traces to STDERR.
 
 ## Command Examples
 
-    WIP!
+In the following examples replace NSApi.jar with the actual name of your jar file.
+
+    java -jar NSApi.jar
+
+Prints an argument explanation
+
+    java -jar NSApi.jar -h https://host.tld:1234 --status
+
+Connects to a Nightscout server and prints its status.
+
+    java -jar NSApi.jar -h https://host.tld:1234 -s mysecret --get cgm --file entries.json
+
+Exports all glucose measurements that can be found to a file named `entries.json`.
+
+    java -jar NSApi.jar -h https://host.tld:1234 -s mysecret --get bolus,basal,meal --file treatments.json --oldest 2019-03-01T12:00:00
+
+Exports all treatments that aren't older than 01.03.2019 12:00 to a file named `treatments.json`.
+
+    java -jar NSApi.jar -h https://host.tld:1234 -s mysecret --post all --file data.json --latest 2018-12-31T23:59:59.999Z
+
+Uploads all data from the file `data.json` that is from the year 2018 or earlier to the server.
 
 # Library usage
 ## Javadoc
