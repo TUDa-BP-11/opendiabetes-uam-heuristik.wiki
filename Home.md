@@ -8,8 +8,7 @@ Welcome to the opendiabetes-uam-heuristik wiki!
   * [Tests](#tests-and-your-nightscout-instance)
 
 # Modules
-
-    WIP
+This project consists out of multiple modules. The core module is the Nightscout API implementation which is used to send and receive data from a Nightscout server. The Synchronizer module is used to synchronize two Nightscout instances for testing. The Algorithm module is used to calculate unannounced meals.
 
 The modules will be explained in detail on the following pages:
 * [Nightscout API](Nightscout-API)
@@ -18,7 +17,9 @@ The modules will be explained in detail on the following pages:
 
 # Getting Started
 
-    WIP
+* [WIP: Calculating unannounced meals](Algorithm)
+* [Synchronizing two Nightscout instances](Synchronizer#examples)
+* [Using the Nightscout API in your Java project](Nightscout-API#library-usage)
 
 # Compilation and Deployment
 ## Ant
