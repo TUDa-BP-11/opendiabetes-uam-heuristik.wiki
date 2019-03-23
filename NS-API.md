@@ -125,11 +125,11 @@ Enables debug mode. Prints exception stack traces to STDERR.
 
 ## Command Examples
 
-In the following examples replace NSApi.jar with the actual name of your jar file.
+In the following examples replace `NSApi.jar` with the actual name of your jar file.
 
     java -jar NSApi.jar
 
-Prints an argument explanation
+Prints an argument explanation.
 
     java -jar NSApi.jar -h https://host.tld:1234 --status
 
