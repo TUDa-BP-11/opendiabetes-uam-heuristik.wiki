@@ -13,6 +13,8 @@ The following data types are tested:
   * [Arguments](#arguments)
   * [Examples](#examples)
 * [Library Usage](#library-usage)
+  * [Documentation](#javadoc)
+  * [Example](#example)
 
 # Function
 The Synchronizer uses the [DataCursor](NS-API#DataCursor) from the NSApi module to allow synchronizing large data sets with a small memory profile. Since Nightscout always returns data ordered by the date field of the object in descending order, the synchronizer creates two cursors that iterate through the read and write instance. An object is declared missing in the write instance if the write cursor points to an object whos date field is older then the current object in the read cursor. Objects in the write instance that are missing in the read instance are ignored (That means if the write cursor points to an object whos date field is younger than the current object in the read cursor, it is skipped).
@@ -157,6 +159,29 @@ Compares entries from host1 to host2 using the dateString field of the entries. 
 Compares treatments and unannounced meals from host1 to host2 using the created_at field (the default field). Uploads any missing objects to host2.
 
 # Library Usage
-The synchronizer module consists out of two classes and the Main class. The `Synchronizer` and `Synchronizable` classes can be used as a java library.
+## Javadoc
+Documentation for the Synchronizer module can be found [here](https://tuda-bp-11.github.io/opendiabetes-uam-heuristik/index.html?de/opendiabetes/vault/synchronizer/package-summary.html).
 
-    WIP!
+## Example
+The following example compares treatments from host1 to host2 using the created_at field and uploads all missing treatments to the second server.
+
+    public static void main(String[] args) {
+        NSApi read = new NSApi("https://host1.tld:1234", "mysecret");
+        NSApi write = new NSApi("https://host2.tld:1337", "myothersecret");
+        
+        Synchronizable treatments = new Synchronizable("treatments", "created_at");
+        Synchronizer synchronizer = new Synchronizer(read, write);
+
+        try {
+            synchronizer.findMissing(treatments);
+            synchronizer.postMissing(treatments);
+        } catch (NightscoutIOException | NightscoutServerException e) {
+            NSApi.LOGGER.log(Level.SEVERE, e, e::getMessage);
+        }
+
+        try {
+            NSApi.shutdown();
+        } catch (NightscoutIOException e) {
+            NSApi.LOGGER.log(Level.SEVERE, e, e::getMessage);
+        }
+    }
