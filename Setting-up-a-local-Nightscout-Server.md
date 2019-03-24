@@ -1,6 +1,6 @@
 #### Table of contents
 * [Prerequisites](#prerequisites)
-  * [MongoDB Authorization](#setting-up-mongodb-authorization)
+  * [MongoDB Access Control](#setting-up-mongodb-access-control)
 * [Installation](#installation)
 * [Development Tools](#useful-development-tools)
 
@@ -15,10 +15,8 @@ The following external software needs to be installed on your system:
 * Git
   * [Download](https://git-scm.com/downloads)
 
-## Setting up MongoDB authorization
-You may want to enable MongoDB authorization. This can be done as follows:
-
-    WIP
+## Setting up MongoDB Access Control
+You may want to enable MongoDB access control. [This tutorial](https://docs.mongodb.com/manual/tutorial/enable-authentication) covers the topic extensively.
 
 # Installation
 The following commands can be executed in the linux bash shell as well as on windows with the Git CMD shell or an equivalent.
