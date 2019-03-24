@@ -1,4 +1,4 @@
-#### Table of contents
+# Table of contents
 * [General](#general)
 * [Instance variables](#instancevariables)
 * [Methods](#methods)
