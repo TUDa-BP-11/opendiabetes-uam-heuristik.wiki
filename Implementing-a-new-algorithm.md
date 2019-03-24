@@ -1,0 +1,60 @@
+#### Table of contents
+* [General](#general)
+* [Instance variables](#instancevariables)
+* [Methods](#methods)
+* [Demo](#demo)
+
+# General
+The OpenDiabetes-Algo module provides an abstract class `Algorithm`.
+If you want to implement a new algorithm to calculate meals you simply have to create a new class for your algorithm that inherits from the abstract class `Algorithm`.
+Any algorithm that is not using a data provider has `absorptionTime`, `insulinDuration` and `profile` as inputs. If you want to use a data provider for your algorithm the inputs are `absorbtionTime`, `insulinDuration` and `dataProvider`. Every Algorithm returns a list of `MealTreatments`.
+Make sure to overwrite the abstract method `calculateMeals()`.
+After implementing your algorithm you have to instantiate it in the `de.opendiabetes.main.Main`class.
+
+# Instance variables
+| type | name | explanation |
+|-|-|-|
+| `long` | `absorptionTime` | time in minutes needed to absorb a meal completely |
+| `long` | `insulinDuration` | duration of acting insulin in minutes |
+| `Profile`| `profile` | profile data |
+| `List<VaultEntry>` | `glucose` | list of glucose values |
+| `List<VaultEntry>` | `bolusTreatments` | list of bolus treatments |
+| `List<VaultEntry>` | `basalTreatments` | list of basal treatments |
+
+# Methods
+| access modifier | name | input | return value | description |
+|-|-|-|-|-|
+| `public` | `Algorithm()` | `long` `absorptionTime`, `long` `insulinDuration`, `Profile` `profile` | `-` | Instance method to initialize variables |
+| `public` | `Algorithm()` | `long` `absorptionTime`, `long` `insulinDuration`, `AlgorithmDataProvider` `dataProvider` | `-` | Instance method for using a data provider |
+| `public` | `setAbsorptionTime()` | `long` `absorptionTime` | `void` | set the time needed to absorb a meal completely |
+| `public` | `setInsulinDuration()` | `long` `insulinDuration` | `void` | set the effective time of an insulin treatment |
+| `public` | `setProfile()` | `Profile` `profile` | `void` | set a profile |
+| `public` | `setGlucoseMeasurements()` | `List<VaultEntry>` `entries` | `void` | set a list of glucose measurements for calculation |
+| `public` | `setBolusTreatments()` | `List<VaultEntry>` `bolusTreatments` | `void` | set a list of insulin bolus treatments for calculation |
+| `public` | `setBasalTreatments()` | `List<VaultEntry>` `basalTreatments` | `void` | set a list of insulin basal treatments for calculation |
+| `public` | `setDataProvider()` | `AlgorithmDataProvider` `dataProvider` | `void` | set a data provider to invoke `setGlucoseMeasurements()`, `setBolusTreatments()`, `setBasalTreatments()` and `setProfile()` |
+|`public`| `calculateMeals()` | `not specified` | `List<VaultEntry>` `mealTreatments` | abstract method to calculate meals |
+
+# Demo
+    public class DemoAlgo extends Algorithm {
+        
+           public DemoAlgo(long absorptionTime, long insulinDuration, Profile profile) {
+                   super(absorptionTime, insulinDuration, profile);
+           }
+
+           public DemoAlgo(long absorptionTime, long insulinDuration, AlgorithmDataProvider dataProvider) {
+                   super(absorptionTime, insulinDuration, dataProvider);
+           }
+
+           @Override
+           public List<VaultEntry> calculateMeals() {
+
+                   //your code to calculate meals
+           }
+    }
+ 
+
+
+
+
+
