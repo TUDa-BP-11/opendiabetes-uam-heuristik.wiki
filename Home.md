@@ -1,6 +1,6 @@
 Welcome to the opendiabetes-uam-heuristik wiki!
 
-# Table of contents
+#### Table of contents
 * [Modules](#modules)
 * [Getting Started](#getting-started)
 * [Compilation and Deployment](#compilation-and-deployment)
