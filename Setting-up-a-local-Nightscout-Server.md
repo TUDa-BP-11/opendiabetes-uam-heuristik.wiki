@@ -1,13 +1,24 @@
+#### Table of contents
+* [Prerequisites](#prerequisites)
+  * [MongoDB Authorization](#setting-up-mongodb-authorization)
+* [Installation](#installation)
+* [Development Tools](#useful-development-tools)
+
 # Prerequisites
 The OpenDiabetes UAM-Heuristik project was tested on Windows 10 and Linux (Debian 9, but other distributions should work as well)
 
 The following external software needs to be installed on your system:
 * Node.JS (latest vesion 10 LTS)
   * [Download Node.JS](https://nodejs.org/en/download/)
-* A MongoDB Server (version 3.x or newer)
+* A running MongoDB Server (version 3.x or newer)
   * [Installation tutorials](https://docs.mongodb.com/manual/installation/#tutorials)
 * Git
   * [Download](https://git-scm.com/downloads)
+
+## Setting up MongoDB authorization
+You may want to enable MongoDB authorization. This can be done as follows:
+
+    WIP
 
 # Installation
 The following commands can be executed in the linux bash shell as well as on windows with the Git CMD shell or an equivalent.
@@ -46,5 +57,5 @@ The following commands can be executed in the linux bash shell as well as on win
 
 # Useful development tools
 The following tools are recommend for debugging and development:
-* [MongoDB Compass](https://www.mongodb.com/download-center/compass)
-* [Postman](https://www.getpostman.com/downloads)
+* [MongoDB Compass](https://www.mongodb.com/download-center/compass) for inspecting the Nightscout data
+* [Postman](https://www.getpostman.com/downloads) for sending requests to the REST API
