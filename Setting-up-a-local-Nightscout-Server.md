@@ -37,6 +37,8 @@ The following commands can be executed in the linux bash shell as well as on win
 | `PORT` | `8000` | Port of the server |
 | `API_SECRET` | your api secret | API secret used for authentication |
 | `ENABLE` | `careportal iob cob openaps pump bwg rawbg basal uam` | Enabled plugins |
+| `INSECURE_USE_HTTP` | `true` | Use this if you don't use HTTPS (don't use this in production) |
+| `NODE_ENV` | `development` | Only needed for development, disables caching of static files |
 
 4. Start the server
 <!-- -->
