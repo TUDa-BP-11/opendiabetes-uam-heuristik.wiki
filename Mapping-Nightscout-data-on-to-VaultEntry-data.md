@@ -21,4 +21,9 @@ Object contains key | value of key | resulting VaultEntry
 
 # Profile Parser
 
-something
+The profile parser accepts a JSON Object as a String and returns a Profile with 
+* ZoneId `timezone`
+* double `sensitivity`
+* double `carbratio`
+* List &lt;BasalProfile &gt; `basalProfiles`
+
