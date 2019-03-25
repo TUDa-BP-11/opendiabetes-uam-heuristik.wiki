@@ -75,9 +75,9 @@ all BG times and all meals the derivatives in direction of mealValue
 and mealTime.
 
 The iteration step delta is calculated as 
-delta = (J'J + µI)^{-1} J'e
+<a href="https://www.codecogs.com/eqnedit.php?latex=\boldsymbol{\delta}&space;=&space;(\bold{J}^T&space;\bold{J}&space;&plus;&space;\mu&space;\bold{I})^{-1}&space;\bold{J}^T\bold{e}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\boldsymbol{\delta}&space;=&space;(\bold{J}^T&space;\bold{J}&space;&plus;&space;\mu&space;\bold{I})^{-1}&space;\bold{J}^T\bold{e}" title="\boldsymbol{\delta} = (\bold{J}^T \bold{J} + \mu \bold{I})^{-1} \bold{J}^T\bold{e}" /></a>
 where µ is calculated according to current error norm
-µ = µ0 |e|^2
+$µ = µ0 |e|^2$
 
 [(J'J + µI)^{-1} is calculated using singular value decomposition.]
 
