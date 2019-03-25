@@ -48,7 +48,7 @@ Reads data from disk. Data has to be provided in three files formatted the same 
 ## Algorithms
     WIP!
 
-# Levenberg-Marquardt-Algorithm
+### Levenberg-Marquardt-Algorithm
 
 
 In preparation, the algorithm iterates over all entries of the known 
