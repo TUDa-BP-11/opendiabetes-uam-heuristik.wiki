@@ -2,7 +2,7 @@
 * [General](#general)
 * [Instance variables](#instancevariables)
 * [Methods](#methods)
-* [Demo](#demo)
+* [Example](#example)
 
 # General
 The OpenDiabetes-Algo module provides an abstract class `Algorithm`.
@@ -35,14 +35,14 @@ After implementing your algorithm you have to instantiate it in the `de.opendiab
 | `public` | `setDataProvider()` | `AlgorithmDataProvider` `dataProvider` | `void` | set a data provider to invoke `setGlucoseMeasurements()`, `setBolusTreatments()`, `setBasalTreatments()` and `setProfile()` |
 |`public`| `calculateMeals()` | `not specified` | `List<VaultEntry>` `mealTreatments` | abstract method to calculate meals |
 
-# Demo
-    public class DemoAlgo extends Algorithm {
+# Example
+    public class ExampleAlgo extends Algorithm {
         
-           public DemoAlgo(long absorptionTime, long insulinDuration, Profile profile) {
+           public ExampleAlgo(long absorptionTime, long insulinDuration, Profile profile) {
                    super(absorptionTime, insulinDuration, profile);
            }
 
-           public DemoAlgo(long absorptionTime, long insulinDuration, AlgorithmDataProvider dataProvider) {
+           public ExampleAlgo(long absorptionTime, long insulinDuration, AlgorithmDataProvider dataProvider) {
                    super(absorptionTime, insulinDuration, dataProvider);
            }
 
