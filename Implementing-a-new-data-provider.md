@@ -1,7 +1,7 @@
 # Table of contents
 * [General](#general)
 * [Methods](#methods)
-* [Demo](#demo)
+* [Example](#example)
 
 # General
 The OpenDiabetes-DataProvider module provides an interface `AlgorithmDataProvider`. If you want to implement a new data provider you can simply do that by creating a new class for your data provider that implements the interface. Every data provider should at least implement the following methods: `getGlucoseMeasurements()`, `getBolusTreatments()`, `getBasalTreatments()`, `getProfile()`.
@@ -25,5 +25,26 @@ After implementing your data provider you have to instantiate it in the `de.open
 |-|-|
 | `default void close()` | gets called before exiting the program, closes open resources |
 
-# Demo
-`TODO`
+# Example
+    public class ExampleDataProvider implements AlgorithmDataProvider {
+
+           @Override
+           public List<VaultEntry> getGlucoseMeasurements() {
+               // insert your code here
+           }
+
+           @Override
+           public List<VaultEntry> getBolusTreatments() {
+               // insert your code here
+           }
+
+           @Override
+           public List<VaultEntry> getBasalTreatments() {
+               // insert your code here
+           }
+ 
+           @Override
+           public Profile getProfile() {
+               // insert your code here
+           }
+    }
