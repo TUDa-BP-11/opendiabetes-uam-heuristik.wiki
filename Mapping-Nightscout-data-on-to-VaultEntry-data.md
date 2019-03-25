@@ -1,7 +1,7 @@
 The OpenDiabetes-NSApi module contains a [NightscoutImporter](#NightscoutImporter) and a [Profile Parser](#Profile-parser). 
 
 # NightscoutImporter
-The NightscoutImporter parses a Nightscout JSON array containing Entries and/or Treatments, on to a List of VaultEntries. 
+The NightscoutImporter parses a Nightscout JSON array containing **Entries** and/or **Treatments**, on to a List of VaultEntries. 
 Currently the following VaultEntryTypes are supported: 
 * `GLUCOSE_CGM`
 * `BOLUS_NORMAL`
