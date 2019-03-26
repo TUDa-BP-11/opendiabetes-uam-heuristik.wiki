@@ -1,4 +1,4 @@
-# Table of contents
+#### Table of contents
 * [General](#general)
 * [Methods](#methods)
 * [Example](#example)
@@ -13,17 +13,17 @@ The methods are explaned in detail down below.
 After implementing your data provider you have to instantiate it in the `de.opendiabetes.main.Main` class.
 
 # Methods
-| type | name | return | description |
-|-|-|-|-|
-| `List<VaultEntry>` | `getGlucoseMeasurements()` | returns a list of VaultEntries with type `de.opendiabetes.vault.container.VaultEntryType#GLUCOSE_CGM` | get a list of insulin bolus treatments for calculation |
-| `List<VaultEntry>` | `getBolusTreatments()` | returns a list of VaultEntries with type `de.opendiabetes.vault.container.VaultEntryType#BOLUS_NORMAL` | get a list of insulin bolus treatments for calculation |
-| `List<VaultEntry>` | `getBasalTreatments()` | returns a list of VaultEntries with type `de.opendiabetes.vault.container.VaultEntryType#BASAL_PROFILE` | get a list of insulin basal treatments for calculation |
-| `Profile` | `getProfile()` | returns the Nightscout profile | get the Nightscout profile to use |
+| method | return | description |
+|-|-|-|
+| `List<VaultEntry> getGlucoseMeasurements()` | returns a list of VaultEntries with type `VaultEntryType.GLUCOSE_CGM` | get a list of glucose measurements for calculation |
+| `List<VaultEntry> getBolusTreatments()` | returns a list of VaultEntries with type `VaultEntryType.BOLUS_NORMAL` | get a list of insulin bolus treatments for calculation |
+| `List<VaultEntry> getBasalTreatments()` | returns a list of VaultEntries with type `VaultEntryType.BASAL_PROFILE` | get a list of insulin basal treatments for calculation |
+| `Profile getProfile()` | returns the Nightscout profile | get the Nightscout profile to use |
 
 #### default method
 | name | description |
 |-|-|
-| `default void close()` | gets called before exiting the program, closes open resources |
+| `default void close()` | Gets called before exiting the program. Implement this method if you have open resources to close. |
 
 # Example
     public class ExampleDataProvider implements AlgorithmDataProvider {
