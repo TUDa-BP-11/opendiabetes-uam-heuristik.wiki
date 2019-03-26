@@ -1,23 +1,27 @@
 * [Basic idea](#Basic-idea)
-* [Our solutions](#Our-solutions)
-  * [Levenberg-Marquardt-Algorithm](#Levenberg-Marquardt-Algorithm)
+* [Our solutions](#Our-solutions)  
   * [QRAlgo](#QRAlgo)
+  * [Levenberg-Marquardt-Algorithm](#Levenberg-Marquardt-Algorithm)
 
 
 # Basic idea
-Our basic idea relies on a simple assumption. Using all known insulin and meal event, as well as glucose measurements, it is possible to predict the next few glucose measurments reasonable accurately. When comparing the incoming values to the predicted ones, there will most likely be some deviations. Our assumption is, that any considerable positive deviation is due to a meal. We call this deviation lacking a better name "nkbg" for "not known blood glucose". As in the blood glucose part we did not know about in advance.
+Our basic idea relies on a simple assumption. Using all known insulin and meal event, as well as glucose measurements, it is possible to predict the next glucose measurments reasonable accurately. When comparing the incoming values to the predicted ones, there will most likely be some deviations. Our assumption is, that any considerable positive deviation is due to a meal. We call this deviation, lacking a better name, "nkbg" for "not known blood glucose". As in the portion of the blood glucose we did not know about in advance.
 
-According to the glucodyn model we use, any meal generates a quadratic growth of blood glucose during the first half of the absorption time. By approximating the nkbg to a quadratic function it is possible to determine the initial amount of carbs eaten.
+According to the [Glucodyn model](http://perceptus.org/about/glucodyn) we use, any meal generates a quadratic growth of blood glucose during the first half of the absorption time. By approximating the nkbg to a quadratic function it is possible to determine the initial amount of carbs eaten.
 
+What makes this more difficult, is that the deviatons will somewhat fluctuate due to unforeseen influences and measuring inaccuracies. Especially shortly after the meal the blood glucose growth is still very small and the fluctuations make up a significant portion of the nkgb. Only later measurements can bring a more certain sign of a meal. Therefore a trade-off exists between getting accurat meal estimates and not waiting for sufficient amount of measurements before carrying out the calculations. 
 
+Any attempt ...
 
-
-
-additional remarks:
-we use the [Glycodyn modell](http://perceptus.org/about/glucodyn) for the predictions. Source Code available [here](https://github.com/Perceptus/GlucoDyn).
+**Additional remarks:**  
+The source code of the Glycodyn model is available [here](https://github.com/Perceptus/GlucoDyn).
 
 # Our solutions
 
+
+## QRAlgo
+
+WIP!
 
 
 ## Levenberg-Marquardt-Algorithm
@@ -65,7 +69,3 @@ a startValue-offset in CGMPlotter.
 
 The time frame contains one absorption time before first bg value (to estimate 
 constant offset) until time of last bg value.
-
-## QRAlgo
-
-
