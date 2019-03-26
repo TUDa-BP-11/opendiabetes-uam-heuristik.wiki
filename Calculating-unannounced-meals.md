@@ -7,11 +7,15 @@
 # Basic idea
 Our basic idea relies on a simple assumption. Using all known insulin and meal events, as well as glucose measurements, it is possible to predict the next glucose measurments reasonably accurately. When comparing the incoming values to the predicted ones, there will most likely be some deviations. Our assumption is, that any considerable positive deviation is due to a meal. We call this deviation, lacking a better name, "nkbg" for "not known blood glucose". As in the portion of the blood glucose we did not know about in advance.
 
-According to the [Glucodyn model](http://perceptus.org/about/glucodyn) we use, any meal generates a quadratic growth of blood glucose during the first half of its absorption time. By approximating the nkbg to a quadratic function it is possible to determine the initial amount of carbs eaten.
+According to the [Glucodyn model](http://perceptus.org/about/glucodyn) we use, any meal generates a quadratic growth of blood glucose during the first half of its absorption time. By approximating the nkbg to a quadratic function it is possible to determine the initial amount of carbs eaten for a specific absorption time.
 
-What makes this more difficult, is that the deviatons will somewhat fluctuate due to unforeseen influences and measuring inaccuracies. Especially shortly after the meal the blood glucose growth is still very small and the fluctuations make up a significant portion of the nkgb. Only later measurements can bring a more reliable sign of a meal. Therefore a trade-off exists between getting accurat meal estimates and not waiting for more measurements before carrying out the calculations to get an earlier estimate.
+What makes this more difficult, is that the deviatons will somewhat fluctuate due to unforeseen influences and measuring inaccuracies. Especially shortly after the meal the blood glucose growth is still very small and the fluctuations make up a significant portion of the nkgb. Only later measurements can bring a more reliable sign of a meal. Therefore a trade-off exists between getting accurate meal estimates and not waiting for more measurements before carrying out the calculations to get an earlier estimate.
 
-Any attempt to approximate the nkbg to a quadratic function thus has to be numerically stable. We chose a QR decomposition for solving an overdetermined system of linear equations.
+Any attempt to approximate the nkbg to a quadratic function thus has to be numerically stable. We chose a QR decomposition for solving an overdetermined system of linear equations in our [QRAlgo](#QRAlgo). This method works reasonably well, if the correct absorption time is given to the algorithm. Sadly, it is not possible to determine the amount of carbs and the absorption time simultainously during the first half of the actual apsorption time, since the function curve of a meal during that timeperiod is only unambiguous for a set absorption time.
+
+It is noteworthy, that it is easier to approximate a slow meal by several fast meals, than the other way around. It can indeed be dangerous to try to approximate a fast meal with a considerably longer absorption time, because the first estimate for the amount of carbs will be way to high. Therefore, if *unannounced* fast meals can't be reliably avoided, it is better to set the absorption time at an accordingly smaller value. Again there is a trade-off, this time between what the fastest meal, that can be safely recognized, is and the time it takes until standard meals are recognized in full.
+
+
 
 **Additional remarks:**  
 The source code of the Glycodyn model is available [here](https://github.com/Perceptus/GlucoDyn).
