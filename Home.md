@@ -17,7 +17,7 @@ The modules will be explained in detail on the following pages:
 
 # Getting Started
 
-* [WIP: Calculating unannounced meals](Algorithm)
+* [WIP: Calculating unannounced meals](Calculating-unannounced-meals)
 * [Setting up a local Nightscout server](Setting-up-a-local-Nightscout-Server)
 * [Synchronizing two Nightscout instances](Synchronizer#examples)
 * [Using the Nightscout API in your Java project](Nightscout-API#library-usage)
