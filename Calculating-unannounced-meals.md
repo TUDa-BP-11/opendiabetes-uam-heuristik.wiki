@@ -1,3 +1,9 @@
+* [Basic idea](Basic-idea)
+* [Our solutions](Our-solutions)
+  * [Levenberg-Marquardt-Algorithm](Levenberg-Marquardt-Algorithm)
+  * [QRAlgo](QRAlgo)
+
+
 # Basic idea
 Our basic idea relies on a simple assumption. Using all known insulin and meal event, as well as glucose measurements, it is possible to predict the next few glucose measurments reasonable accurately. When comparing the incoming values to the predicted ones, there will most likely be some deviations. Our assumption is, that any considerable positive deviation is due to a meal. We call this deviation lacking a better name "nkbg" for "not known blood glucose". As in the blood glucose part we did not know about in advance.
 
@@ -9,23 +15,14 @@ According to the glucodyn model we use, any meal generates a quadratic growth of
 
 additional remarks:
 we use the [Glycodyn modell](http://perceptus.org/about/glucodyn) for the predictions. Source Code available [here](https://github.com/Perceptus/GlucoDyn).
-# Our Solutions
+
+# Our solutions
 
 
 
 ## Levenberg-Marquardt-Algorithm
 
-
-In preparation, the algorithm iterates over all entries of the known 
-blood glucose values and substracts the predicted blood 
-glucose values based on insulin data. The result is called "not known 
-blood glucose" nkbg
-
 Preliminaries are that a minimum of 3 blood glucose values exists.
-
-The nkbg is due to an unknown amount of carbohydrates, ingested 
-at unknown times, called meals. The LM-Algo estimates all meals 
-simultaneously. 
 
 The implementation tries to find the optimal number of meals by 
 iteratively trying out 0 to 15 meals. The meal vector is initialized 
@@ -68,5 +65,7 @@ a startValue-offset in CGMPlotter.
 
 The time frame contains one absorption time before first bg value (to estimate 
 constant offset) until time of last bg value.
+
+## QRAlgo
 
 
