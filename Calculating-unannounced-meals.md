@@ -1,7 +1,14 @@
 # Basic idea
+Our basic idea relies on a simple assumption. Using all known insulin and meal event, as well as glucose measurements, it is possible to predict the next few glucose measurments reasonable accurately. When comparing the incoming values to the predicted ones, there will most likely be some deviations. Our assumption is, that any considerable positive deviation is due to a meal. We call this deviation lacking a better name "nkbg" for "not known blood glucose". As in the blood glucose part we did not know about in advance.
 
-WIP
+According to the glucodyn model we use, any meal generates a quadratic growth of blood glucose during the first half of the absorption time. By approximating the nkbg to a quadratic function it is possible to determine the initial amount of carbs eaten.
 
+
+
+
+
+additional remarks:
+we use the [Glycodyn modell](http://perceptus.org/about/glucodyn) for the predictions. Source Code available [here](https://github.com/Perceptus/GlucoDyn).
 # Our Solutions
 
 
