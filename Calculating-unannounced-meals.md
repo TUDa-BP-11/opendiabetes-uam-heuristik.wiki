@@ -1,6 +1,6 @@
 * [Basic idea](#Basic-idea)
 * [Our solutions](#Our-solutions)
-  * [Levenberg-Marquardt-Algorithm](#Levenberg-Marquardt-Algorithm])
+  * [Levenberg-Marquardt-Algorithm](#Levenberg-Marquardt-Algorithm)
   * [QRAlgo](#QRAlgo)
 
 
