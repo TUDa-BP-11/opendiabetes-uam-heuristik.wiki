@@ -22,19 +22,25 @@ It is noteworthy, that it is easier to approximate a slow meal by several fast m
 
 ### Using various amounts of meals to approximate the nkbg values.
 
-...
+WIP!
 
 # Our Algorithms
 
 
 ## QRAlgo
 
-WIP!
+A prerequisite is that a minimum of 3 blood glucose values exist. Although the numeric stability increases with higher number of measurements. 
+
+The algorithm turns the measurements into a `matrix A` with (t<sup>2</sup>, t , 1) as the rows for time t of each measurement and a `vector b` with the corresponding blood glucose value as entries.
+
+Then it solves the equation R&sdot;z = (Q<sup>T</sup>&sdot;b) using a [QR decomposition](https://en.wikipedia.org/wiki/QR_decomposition).  
+The amount of carbohydrates in the meal is calculated with the first entry of z. Simply by inserting it in the rearranged equation from the Glycodyn model. The time of the meal is determined with the first two entries of z.
+
 
 
 ## Levenberg-Marquardt-Algorithm
 
-Preliminaries are that a minimum of 3 blood glucose values exists.
+A prerequisite is that a minimum of 3 blood glucose values exist.
 
 The implementation tries to find the optimal number of meals by 
 iteratively trying out 0 to 15 meals. The meal vector is initialized 
