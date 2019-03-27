@@ -22,18 +22,18 @@ After implementing your algorithm you have to instantiate it in the `de.opendiab
 | `List<VaultEntry>` | `basalTreatments` | list of basal treatments |
 
 # Methods
-| access modifier | name | input | return value | description |
-|-|-|-|-|-|
-| `public` | `Algorithm()` | `long` `absorptionTime`, `long` `insulinDuration`, `Profile` `profile` | `-` | Instance method to initialize variables |
-| `public` | `Algorithm()` | `long` `absorptionTime`, `long` `insulinDuration`, `AlgorithmDataProvider` `dataProvider` | `-` | Instance method for using a data provider |
-| `public` | `setAbsorptionTime()` | `long` `absorptionTime` | `void` | set the time needed to absorb a meal completely |
-| `public` | `setInsulinDuration()` | `long` `insulinDuration` | `void` | set the effective time of an insulin treatment |
-| `public` | `setProfile()` | `Profile` `profile` | `void` | set a profile |
-| `public` | `setGlucoseMeasurements()` | `List<VaultEntry>` `entries` | `void` | set a list of glucose measurements for calculation |
-| `public` | `setBolusTreatments()` | `List<VaultEntry>` `bolusTreatments` | `void` | set a list of insulin bolus treatments for calculation |
-| `public` | `setBasalTreatments()` | `List<VaultEntry>` `basalTreatments` | `void` | set a list of insulin basal treatments for calculation |
-| `public` | `setDataProvider()` | `AlgorithmDataProvider` `dataProvider` | `void` | set a data provider to invoke `setGlucoseMeasurements()`, `setBolusTreatments()`, `setBasalTreatments()` and `setProfile()` |
-|`public`| `calculateMeals()` | `not specified` | `List<VaultEntry>` `mealTreatments` | abstract method to calculate meals |
+| name | input | return value | description |
+|-|-|-|-|
+| `Algorithm()` | `long` `absorptionTime`, `long` `insulinDuration`, `Profile` `profile` | `-` | Instance method to initialize variables |
+| `Algorithm()` | `long` `absorptionTime`, `long` `insulinDuration`, `AlgorithmDataProvider` `dataProvider` | `-` | Instance method for using a data provider |
+| `setAbsorptionTime()` | `long` `absorptionTime` | `void` | set the time needed to absorb a meal completely |
+| `setInsulinDuration()` | `long` `insulinDuration` | `void` | set the effective time of an insulin treatment |
+| `setProfile()` | `Profile` `profile` | `void` | set a profile |
+| `setGlucoseMeasurements()` | `List<VaultEntry>` `entries` | `void` | set a list of glucose measurements for calculation |
+| `setBolusTreatments()` | `List<VaultEntry>` `bolusTreatments` | `void` | set a list of insulin bolus treatments for calculation |
+| `setBasalTreatments()` | `List<VaultEntry>` `basalTreatments` | `void` | set a list of insulin basal treatments for calculation |
+| `setDataProvider()` | `AlgorithmDataProvider` `dataProvider` | `void` | set a data provider to invoke `setGlucoseMeasurements()`, `setBolusTreatments()`, `setBasalTreatments()` and `setProfile()` |
+| `calculateMeals()` | `not specified` | `List<VaultEntry>` `mealTreatments` | abstract method to calculate meals |
 
 # Example
     public class ExampleAlgo extends Algorithm {
