@@ -1,4 +1,4 @@
-The OpenDiabetes-NSApi module contains a [NightscoutImporter](#NightscoutImporter) and a [Profile Parser](#Profile-parser). All measurments and treatments are converted into VaultEntrys for easier and consistent handling while implementing e.g. algorithms.
+The OpenDiabetes-NSApi module contains a [NightscoutImporter](#NightscoutImporter), a [NightscoutExporter](#NightscoutExporter) and a [Profile Parser](#Profile-parser). All measurments and treatments are converted into VaultEntrys for easier and consistent handling while implementing e.g. algorithms.
 
 # NightscoutImporter
 The NightscoutImporter parses a Nightscout JSON array containing **Entries** and/or **Treatments**, on to a List of VaultEntries. 
@@ -18,6 +18,9 @@ if Object contains key | value of key | resulting VaultEntry
  `"insulin"` | not `null` |VaultEntryType `BOLUS_NORMAL`, Date `date`, double `insulin`
 `"eventType"`| `"Temp Basal"`|VaultEntryType `BASAL_MANUAL`, Date `date`, double `rate`, double `duration`
 
+# NightscoutExporter
+
+The NightscoutExporter is the counterpart to the NightscoutImporter. It takes a List of VaultEntries, which has to be in descending order, transforms it to a JSON array and then writes to the given target destination. It supportes the same VaultEntryTypes as the importer and uses the same distinctions. Note, that any entries, which take place within 60 seconds to each other, will be merged, if one is of type `MEAL_MANUAL`, and the other of type `BOLUS_NORMAL`. This results in a single treatment. Any other combination of the supported VaultEntryTypes is not mergeable. Particularly two entries of the same type are not mergeable.
 
 # Profile Parser
 
