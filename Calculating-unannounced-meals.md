@@ -18,11 +18,11 @@ What makes this more difficult, is that the deviatons will somewhat fluctuate du
 
 Any attempt to approximate the nkbg to a quadratic function thus has to be numerically stable. We chose a QR decomposition for solving an overdetermined system of linear equations in our [QRAlgo](#QRAlgo). This method works reasonably well, if the correct absorption time is given to the algorithm. Sadly, it is not possible to determine the amount of carbs and the absorption time simultainously during the first half of the actual apsorption time, since the function curve of a meal during that timeperiod is only unambiguous for a set absorption time.
 
-It is noteworthy, that it is easier to approximate a slow meal by several fast meals, than the other way around. It can indeed be dangerous to try to approximate a fast meal with a considerably longer absorption time, because the first estimate for the amount of carbs will be way to high. Therefore, if *unannounced* fast meals can't be reliably avoided, it is better to set the absorption time at an accordingly smaller value. Again there is a trade-off, this time between what the fastest meal, that can be safely recognized, is and the time it takes until standard meals are recognized in full.
+It is noteworthy, that it is easier to approximate a slow meal by several fast meals, than the other way around. It can indeed be dangerous to try to approximate a fast meal with a considerably longer absorption time, because the first estimate for the amount of carbs will be way too high. Therefore, if *unannounced* fast meals can't be reliably avoided, it is better to set the absorption time at an accordingly smaller value. Again there is a trade-off, this time between what the fastest meal, that can be safely recognized, is and the time it takes until standard meals are recognized in full.
 
 ### Using various amounts of meals to approximate the nkbg values.
 
-WIP!
+In this approach, instead of approximating all nkgb to a single function, we try out diffrent arrangements of meals to fit the curve these would produce to the actually occured values. The solution with the smallest error is then chosen, using the least squares approach. For a systematic search we use the [Levenberg-Marquardt-Algorithm](#Levenberg-Marquardt-Algorithm). We iterate over the number of meals, and calculate the best solution for a given number by using the optimization algorithm. The Levenberg–Marquardt algorithm is a robust algorithm, which means it converges with a high propability, even with poor starting conditions. Since the algorithm enforces descending function values, it can never calculate bigger meals, than the set starting value.
 
 # Our Algorithms
 
@@ -31,9 +31,9 @@ WIP!
 
 A prerequisite is that a minimum of 3 blood glucose values exist. Although the numeric stability increases with higher number of measurements. 
 
-The algorithm turns the measurements into a `matrix A` with (t<sup>2</sup>, t , 1) as the rows for time t of each measurement and a `vector b` with the corresponding blood glucose value as entries.
+The algorithm turns the measurements into a `matrix A` with (t<sup>2</sup>, t , 1) as the rows for time t of each measurement and a `vector b` with the corresponding blood glucose values as entries.
 
-Then it solves the equation R&sdot;z = (Q<sup>T</sup>&sdot;b) using a [QR decomposition](https://en.wikipedia.org/wiki/QR_decomposition).  
+Then it solves the equation R&sdot;z = (Q<sup>T</sup>&sdot;b) with A = QR, using a [QR decomposition](https://en.wikipedia.org/wiki/QR_decomposition).  
 The amount of carbohydrates in the meal is calculated with the first entry of z. Simply by inserting it in the rearranged equation from the Glycodyn model. The time of the meal is determined with the first two entries of z.
 
 
