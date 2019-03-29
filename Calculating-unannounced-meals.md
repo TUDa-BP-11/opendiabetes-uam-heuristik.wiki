@@ -1,5 +1,6 @@
 * [Basic idea](#Basic-idea)
-* [Our Algorithms](#Our-Algorithms)  
+* [Our Algorithms](#Our-Algorithms)
+  * [PolyCurveFitterAlgo](#PolyCurveFitterAlgo)
   * [QRAlgo](#QRAlgo)
   * [Levenberg-Marquardt-Algorithm](#Levenberg-Marquardt-Algorithm)
 
@@ -14,9 +15,13 @@ It is possible to determine the initial amount of carbs eaten for a specific abs
 
 
 ### Approximating the nkbg values to a quadratic function
-What makes this more difficult, is that the deviatons will somewhat fluctuate due to unforeseen influences and measuring inaccuracies. Especially shortly after the meal the blood glucose growth is still very small and the fluctuations make up a significant portion of the nkgb. Only later measurements can bring a more reliable sign of a meal. Therefore a trade-off exists between getting accurate meal estimates and not waiting for more measurements before carrying out the calculations to get an earlier estimate.
+We have two examples for this approach: the [PolyCurveFitterAlgo](#PolyCurveFitterAlgo) and the [QRAlgo](#QRAlgo).
 
-Any attempt to approximate the nkbg to a quadratic function thus has to be numerically stable. We chose a QR decomposition for solving an overdetermined system of linear equations in our [QRAlgo](#QRAlgo). This method works reasonably well, if the correct absorption time is given to the algorithm. Sadly, it is not possible to determine the amount of carbs and the absorption time simultainously during the first half of the actual apsorption time, since the function curve of a meal during that timeperiod is only unambiguous for a set absorption time.
+What makes the approximation difficult, is that the deviatons will somewhat fluctuate due to unforeseen influences and measuring inaccuracies. Especially shortly after the meal the blood glucose growth is still very small and the fluctuations make up a significant portion of the nkgb. Only later measurements can bring a more reliable sign of a meal. Therefore a trade-off exists between getting accurate meal estimates and not waiting for more measurements before carrying out the calculations to get an earlier estimate.
+
+Any attempt to approximate the nkbg to a quadratic function should be numerically stable, meaning that it should be resistant to fluctuation. We chose a QR decomposition for solving an overdetermined system of linear equations in our [QRAlgo](#QRAlgo), exactly because it has a high numeric stability. 
+
+This method works reasonably well, if the correct absorption time is given to the algorithm. Sadly, it is not possible to determine the amount of carbs and the absorption time simultainously during the first half of the actual apsorption time, since the function curve of a meal during that timeperiod is only unambiguous for a set absorption time.
 
 It is noteworthy, that it is easier to approximate a slow meal by several fast meals, than the other way around. It can indeed be dangerous to try to approximate a fast meal with a considerably longer absorption time, because the first estimate for the amount of carbs will be way too high. Therefore, if *unannounced* fast meals can't be reliably avoided, it is better to set the absorption time at an accordingly smaller value. Again there is a trade-off, this time between what the fastest meal, that can be safely recognized, is and the time it takes until standard meals are recognized in full.
 
@@ -26,6 +31,10 @@ In this approach, instead of approximating all nkgb to a single function, we try
 
 # Our Algorithms
 
+## PolyCurveFitterAlgo
+
+This is a basic solution for approximating the nkbg values to a quadratic function. It uses the exiting java class PolynomialCurveFitter to get the function needed. The amount of carbohydrates in the meal is calculated by simply inserting the first coefficients of the function (=a) in the rearranged equation from the Glycodyn model.  
+Amount of Carbs = a*(absorbtion time)<sup>2</sup> *Carbohydrate rate/Insulin sensitivity
 
 ## QRAlgo
 
@@ -34,7 +43,7 @@ A prerequisite is that a minimum of 3 blood glucose values exist. Although the n
 The algorithm turns the measurements into a `matrix A` with (t<sup>2</sup>, t , 1) as the rows for time t of each measurement and a `vector b` with the corresponding blood glucose values as entries.
 
 Then it solves the equation R&sdot;z = (Q<sup>T</sup>&sdot;b) with A = QR, using a [QR decomposition](https://en.wikipedia.org/wiki/QR_decomposition).  
-The amount of carbohydrates in the meal is calculated with the first entry of z. Simply by inserting it in the rearranged equation from the Glycodyn model. The time of the meal is determined with the first two entries of z.
+The amount of carbohydrates in the meal is calculated with the first entry of z. Simply by inserting it in the rearranged equation from the Glycodyn model.
 
 
 
@@ -45,7 +54,7 @@ A prerequisite is that a minimum of 3 blood glucose values exist.
 The implementation tries to find the optimal number of meals by 
 iteratively trying out 0 to 15 meals. The meal vector is initialized 
 with equally spaced times and a total of 200 carbs, distributed evenly 
-on all meals. 
+on all meals. The amount of carbs, as well as the times of the meals will be adjusted during the iterations.
 
 For each number of meals, up to 10000 LM-iterations are performed. 
 [Except for zero meals, which is calculated as base truth.]
