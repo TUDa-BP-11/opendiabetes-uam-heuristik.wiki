@@ -9,7 +9,7 @@ The OpenDiabetes-Algo module provides an abstract class `Algorithm`.
 If you want to implement a new algorithm to calculate meals you simply have to create a new class for your algorithm that inherits from the abstract class `Algorithm`.
 Any algorithm that is not using a data provider has `absorptionTime`, `insulinDuration` and `profile` as inputs. If you want to use a data provider for your algorithm the inputs are `absorbtionTime`, `insulinDuration` and `dataProvider`. Every Algorithm returns a list of `MealTreatments`.
 Make sure to overwrite the abstract method `calculateMeals()`.
-After implementing your algorithm you have to instantiate it in the `de.opendiabetes.main.Main`class.
+After implementing your algorithm you have to instantiate it in the `de.opendiabetes.main.Main`class. You do so by registering your algorithm in the registerAlgorithms() method.
 
 # Instance variables
 | type | name | explanation |
