@@ -10,7 +10,7 @@ The interface `AlgorithmDataProvider` provides a default method `close()`. You c
 
 The methods are explaned in detail down below.
 
-After implementing your data provider you have to instantiate it in the `de.opendiabetes.main.Main` class.
+After implementing your data provider you have to instantiate it in the `de.opendiabetes.main.Main` class. You do so by registering your data provider in the `registerDataproviders()` method. If your data provider needs additional parameters you have to register them in the `registerArguments()` method.
 
 # Methods
 | method | return | description |
@@ -26,6 +26,8 @@ After implementing your data provider you have to instantiate it in the `de.open
 | `default void close()` | Gets called before exiting the program. Implement this method if you have open resources to close. |
 
 # Example
+Create a new class:
+
     public class ExampleDataProvider implements AlgorithmDataProvider {
 
            @Override
@@ -48,3 +50,22 @@ After implementing your data provider you have to instantiate it in the `de.open
                // insert your code here
            }
     }
+
+Instantiation in Main:
+
+    public class Main {
+
+           ...
+
+           private static void registerDataproviders() {
+  
+                   //register your data provider here
+
+                   dataproviders.put("exampledataprovider", ExampleDataProvider.class);
+
+           }
+
+           ...
+    }
+
+           
