@@ -36,6 +36,8 @@ After implementing your algorithm you have to instantiate it in the `de.opendiab
 | `calculateMeals()` | `not specified` | `List<VaultEntry>` `mealTreatments` | abstract method to calculate meals |
 
 # Example
+Create new class:
+
     public class ExampleAlgo extends Algorithm {
         
            public ExampleAlgo(long absorptionTime, long insulinDuration, Profile profile) {
@@ -52,6 +54,28 @@ After implementing your algorithm you have to instantiate it in the `de.opendiab
                    //your code to calculate meals
            }
     }
+
+Instantiation in Main:
+
+    public class Main {
+           
+           ...
+
+           private static void registerAlgorithms() {
+                   
+                   //register your algorithm here
+
+                   algortithms.put("examplealgo", ExampleAlgo.class);
+
+           }
+
+           ...
+    }
+
+
+
+
+    
  
 
 
