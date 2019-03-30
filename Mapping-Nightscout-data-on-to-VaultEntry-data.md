@@ -1,5 +1,10 @@
 The OpenDiabetes-NSApi module contains a [NightscoutImporter](#NightscoutImporter), a [NightscoutExporter](#NightscoutExporter) and a [Profile Parser](#Profile-parser). All measurments and treatments are converted into VaultEntrys for easier and consistent handling while implementing e.g. algorithms.
 
+# Table of Content
+* [NightscoutImporter](#nightscoutimporter)
+* [NightscoutExporter](#nightscoutexporter)
+* [Profile Parser](#profileparser)
+
 # NightscoutImporter
 The NightscoutImporter parses a Nightscout JSON array containing **Entries** and/or **Treatments**, on to a List of VaultEntries. 
 Currently the following VaultEntryTypes are supported: 
