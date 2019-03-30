@@ -1,6 +1,6 @@
 The implentation to access your Nightscout server is located in the "NSApi" module. It can be used both as an commandline tool and as a library for other java projects.
 
-#### Table of contents
+# Table of content
 * [Commandline Usage](#commandline-usage)
   * [Arguments](#arguments)
   * [Examples](#command-examples)
