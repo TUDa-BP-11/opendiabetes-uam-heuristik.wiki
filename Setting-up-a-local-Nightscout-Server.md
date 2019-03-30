@@ -1,4 +1,4 @@
-#### Table of contents
+# Table of content
 * [Prerequisites](#prerequisites)
   * [MongoDB Access Control](#setting-up-mongodb-access-control)
 * [Installation](#installation)
