@@ -1,7 +1,7 @@
 Welcome to the opendiabetes-uam-heuristik wiki!
 
 This project addresses the problem of un-announced-meals (UAM) during type 1 diabetes mellitus treatment, especially in artificial pancreas (AP) systems. Artificial pancreas systems regulate blood glucose via an insulin pump. Current AP developments are mostly open-loop-systems that include the announcement of meals. The first step to closing the loop entirely requires removing meal announcement.
-Our goal is to calculate meals precisly with few measured values based on given blood glucose values and insulin treatments.
+Our goal is to calculate meals precisely with few measured values based on given blood glucose values and insulin treatments.
 
 # Table of contents
 * [Modules](#modules)
