@@ -1,3 +1,5 @@
+This page explains how to set up a local Nightscout Server. 
+
 # Table of content
 * [Prerequisites](#prerequisites)
   * [MongoDB Access Control](#setting-up-mongodb-access-control)
