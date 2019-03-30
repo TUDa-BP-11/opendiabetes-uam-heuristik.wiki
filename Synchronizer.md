@@ -7,7 +7,7 @@ The following data types are tested:
 * Treatments (api endpoint `/treatments`, using `created_at`)
 * Device Status (api endpoint `/devicestatus`, using `created_at`)
 
-#### Table of contents
+# Table of content
 * [Function](#function)
 * [Commandline Usage](#commandline-usage)
   * [Arguments](#arguments)
