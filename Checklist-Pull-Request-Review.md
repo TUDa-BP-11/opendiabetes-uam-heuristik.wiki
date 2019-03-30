@@ -1,7 +1,5 @@
 This is a checklist for all pull request reviews into the master branch.
 
-    WIP!
-
 ## General
 * Travis CI Build successfull
 * Coverity Scan executed
