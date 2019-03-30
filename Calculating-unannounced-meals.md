@@ -1,3 +1,4 @@
+# Table of contents
 * [Basic idea](#Basic-idea)
 * [Our Algorithms](#Our-Algorithms)
   * [PolyCurveFitterAlgo](#PolyCurveFitterAlgo)
