@@ -56,7 +56,7 @@ blood glucose values and substracts the predicted blood
 glucose values based on insulin data. The result is called "not known 
 blood glucose" nkbg
 
-Preliminaries are that a minimum of 3 blood glucose values exists.
+Preliminaries are that a minimum of 3 blood glucose values exist.
 
 The nkbg is due to an unknown amount of carbohydrates, ingested 
 at unknown times, called meals. The LM-Algo estimates all meals 
