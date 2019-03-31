@@ -2,8 +2,9 @@ The OpenDiabetes-Algo module contains the main class to start reading data and c
 
 # Table of Contents
 * [Arguments](#arguments)
-** [Data Provider](#data-providers)
-** [Algorithm](#algorithms)
+  * [Data Provider](#data-providers)
+  * [Algorithm](#algorithms)
+  * [Output](#output)
 
 ## Arguments
 ### Data Providers
@@ -79,6 +80,35 @@ Duration of used Insulin
 | | `--peak` | Option | `55` |
 
 Duration in minutes until insulin action reaches it’s peak activity level
+
+### Output
+#### Target Host
+| Short | Long | Type | Required |
+|-|-|-|-|
+| `-H` | `--target-host` | Option | *false* |
+
+URL of the Nightscout server that you want to calculated upload meals to. Make sure to include the protocol and port.
+
+#### Target Secret
+| Short | Long | Type | Required |
+|-|-|-|-|
+| `-S` | `--target-secret` | Option | *false* |
+
+API secret of the target Nightscout server.
+
+#### File
+| Short | Long | Type | Required |
+|-|-|-|-|
+| `-o` | `--output-file` | Option | *false* |
+
+Path to file where the meals should be saved in.
+
+#### Plot
+| Short | Long | Type | Required |
+|-|-|-|-|
+| | `--plot` | Option | *false* |
+
+Plot meals, blood glucose and predicted values with pythons matplotlib. Make sure to have python and matplotlib installed.
 
     WIP
 
