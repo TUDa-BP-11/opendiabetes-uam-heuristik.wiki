@@ -5,6 +5,7 @@ The OpenDiabetes-Algo module contains the main class to start reading data and c
   * [Data Provider](#data-providers)
   * [Algorithm](#algorithms)
   * [Output](#output)
+  * [Options and Tuning](#options-and-tuning)
 
 ## Arguments
 ### Data Providers
@@ -58,7 +59,7 @@ Use with the `file` dataprovider. Specifies the path to a JSON file containing t
 |-|-|-|-|
 | `-a` | `--algorithm` | Option | `lm` |
 
-Sets the algorithm used. Possible arguments: `lm` (more to come).
+Sets the algorithm used. Possible arguments: `lm` (more to come)
 
 #### Absorption Time
 | Short | Long | Type | Default |
@@ -72,7 +73,7 @@ Time to absorb a meal in minutes
 |-|-|-|-|
 | `-i` | `--insulin-duration` | Option | `180` |
 
-Duration of used Insulin
+Duration of used insulin in minutes
 
 #### Peak
 | Short | Long | Type | Default |
