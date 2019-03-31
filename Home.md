@@ -24,6 +24,8 @@ The modules will be explained in detail on the following pages:
 * [Setting up a local Nightscout server](Setting-up-a-local-Nightscout-Server)
 * [Synchronizing two Nightscout instances](Synchronizer#examples)
 * [Using the Nightscout API in your Java project](Nightscout-API#library-usage)
+* [Implementing a new algorithm](Implementing-a-new-algorithm)
+* [Implementing a new data provider](Implementing-a-new-data-provider)
 
 # Compilation and Deployment
 ## Ant
