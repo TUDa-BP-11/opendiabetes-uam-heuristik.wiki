@@ -1,7 +1,14 @@
-The OpenDiabetes-Algo module contains the main class to start reading data and calculating meals. The `de.opendiabetes.main.Main` class takes several different arguments that determine the behaviour of the algorithm. If no arguments are given the algorithm will start a demo run with pre generated data.
+The OpenDiabetes-Algo module contains the main class to start reading data and calculating meals. The `de.opendiabetes.vault.main.Main` class takes several different arguments that determine the behaviour of the algorithm. If no arguments are given the program will display help messages for all arguments.
+
+# Table of Contents
+* [Arguments](#arguments)
+** [Data Provider](#data-providers)
+** [Algorithm](#algorithms)
 
 ## Arguments
 ### Data Providers
+Data providers represent the different possibilities to pass data to the algorithm. They can take different additional required arguments.
+
 #### DataProvider
 | Short | Long | Type | Required |
 |-|-|-|-|
@@ -43,6 +50,35 @@ Use with the `file` dataprovider. Specifies the path to a JSON file containing a
 | `-P` | `--profile` | Option | *true* |
 
 Use with the `file` dataprovider. Specifies the path to a JSON file containing the nightscout profile.
+
+### Algorithms
+#### Algorithm
+| Short | Long | Type | Default |
+|-|-|-|-|
+| `-a` | `--algorithm` | Option | `lm` |
+
+Sets the algorithm used. Possible arguments: `lm` (more to come).
+
+#### Absorption Time
+| Short | Long | Type | Default |
+|-|-|-|-|
+| `-t` | `--absorption-time` | Option | `120` |
+
+Time to absorb a meal in minutes
+
+#### Insulin Duration
+| Short | Long | Type | Default |
+|-|-|-|-|
+| `-i` | `--insulin-duration` | Option | `180` |
+
+Duration of used Insulin
+
+#### Peak
+| Short | Long | Type | Default |
+|-|-|-|-|
+| | `--peak` | Option | `55` |
+
+Duration in minutes until insulin action reaches it’s peak activity level
 
     WIP
 
