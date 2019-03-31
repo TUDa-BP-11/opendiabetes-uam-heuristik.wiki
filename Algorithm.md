@@ -110,7 +110,41 @@ Path to file where the meals should be saved in.
 
 Plot meals, blood glucose and predicted values with pythons matplotlib. Make sure to have python and matplotlib installed.
 
-    WIP
+### Options and Tuning
+#### Overwrite File
+| Short | Long | Type | Default |
+|-|-|-|-|
+| | `--overwrite` | Switch | `false` |
+
+Overwrite existing files when using the [File](#file) option.
+
+#### Upload All Data
+| Short | Long | Type | Default |
+|-|-|-|-|
+| | `--upload-all` | Switch | `false` |
+
+Use with the [Target Host](#target-host) option. Upload all used meals, bg-values, bolus and basal treatments.
+
+#### Batch Size
+| Short | Long | Type | Default |
+|-|-|-|-|
+| | `--batch-size` | Option | `100` |
+
+Defines how many entries should be downloaded or uploaded at once when sending GET or POST requests to a Nightscout server.
+
+#### Latest
+| Short | Long | Type | Default |
+|-|-|-|-|
+| | `--latest` | Option | current date and time |
+
+The latest point in time to load data for calculations. ISO-8601 formatted date and time.
+
+#### Oldest
+| Short | Long | Type | Default |
+|-|-|-|-|
+| | `--oldest` | Option | `1970-01-01T00:00:00.000Z` |
+
+The oldest point in time to load data for calculations. ISO-8601 formatted date and time.
 
 ## Examples (WIP!)
 `java -jar Algo.jar -data nightscout -host https://mynightscouthost.com:1234 -secret mysecret -algo foo`
