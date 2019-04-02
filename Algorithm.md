@@ -155,8 +155,8 @@ Use with the `file` dataprovider. Specifies the path to a JSON file containing t
 
 Sets the algorithm used. Possible arguments: 
 * `lm` for the [Levenberg-Marquardt-Algorithm](#Levenberg-Marquardt-Algorithm)
-* 'qr' for the [QRAlgo](#QRAlgo)
-* 'poly' for the [PolyCurveFitterAlgo](#PolyCurveFitterAlgo)
+* `qr` for the [QRAlgo](#QRAlgo)
+* `poly` for the [PolyCurveFitterAlgo](#PolyCurveFitterAlgo)
 
 #### Absorption Time
 | Short | Long | Type | Default |
