@@ -1,7 +1,7 @@
 The OpenDiabetes-Algo module contains the main class to start reading data and calculating meals. The `de.opendiabetes.vault.main.Main` class takes several different arguments that determine the behaviour of the algorithm. If no arguments are given the program will display help messages for all arguments.
 
 # Table of Contents
-* [Basic idea](#Basic-idea)
+* [Basic idea for calculating unannounced meals](#Basic-idea-for-calculating-unannounced-meals)
 * [Our Algorithms](#Our-Algorithms)
   * [PolyCurveFitterAlgo](#PolyCurveFitterAlgo)
   * [QRAlgo](#QRAlgo)
@@ -14,7 +14,7 @@ The OpenDiabetes-Algo module contains the main class to start reading data and c
     * [Options and Tuning](#options-and-tuning)
   * [Examples](#examples)
 
-# Basic idea
+# Basic idea for calculating unannounced meals
 Our basic idea relies on a simple assumption. Using all known insulin and meal events, as well as glucose measurements, it is possible to predict the next glucose measurments reasonably accurately. When comparing the incoming values to the predicted ones, there will most likely be some deviations. Our assumption is, that any considerable positive deviation is due to a meal. We call this deviation, lacking a better name, "nkbg" for "not known blood glucose". As in the portion of the blood glucose we did not know about in advance.
 
 According to the [Glucodyn](http://perceptus.org/about/glucodyn) ([source code](https://github.com/Perceptus/GlucoDyn)) model we use, any meal generates a quadratic growth of blood glucose during the first half of its absorption time. 
