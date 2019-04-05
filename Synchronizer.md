@@ -27,7 +27,7 @@ Main usage of the synchronizer module is as a commandline tool, but it is also p
 The Synchronizer.jar takes several arguments that change its behaviour.
 
 ## Arguments
-Arguments are parsed the same way as in the [NSApi module](NS-API#Arguments).
+Arguments are parsed the same way as in the [NSApi module](Nightscout-API#Arguments).
 
 ### Nightscout
 These arguments tell the program how to connect to the Nightscout servers.
