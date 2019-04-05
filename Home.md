@@ -9,6 +9,7 @@ Our goal is to calculate meals precisely with few measured values based on given
 * [Compilation and Deployment](#compilation-and-deployment)
   * [Building with Ant](#ant)
   * [Tests](#tests-and-your-nightscout-instance)
+* [Useful links](#Links)
 
 # Modules
 This project consists out of multiple modules. The core module is the Nightscout API implementation which is used to send and receive data from a Nightscout server. The Synchronizer module is used to synchronize two Nightscout instances for testing. The Algorithm module is used to calculate unannounced meals.
