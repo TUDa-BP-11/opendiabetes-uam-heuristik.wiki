@@ -245,17 +245,20 @@ The latest point in time to load data for calculations. ISO-8601 formatted date 
 The oldest point in time to load data for calculations. ISO-8601 formatted date and time.
 
 ## Examples
+In the following examples replace `Algo.jar` with the actual name of your jar file.
 
-    WIP: Veraltet
+    java -jar Algo.jar
 
-`java -jar Algo.jar -data nightscout -host https://mynightscouthost.com:1234 -secret mysecret -algo foo`
+Prints an argument explanation and a list of available data providers and algorithms.
 
-Reads data from the last 30 minutes from the given Nightscout instance and passes it to the _foo_ algorithm.
+    java -jar Algo.jar -p nightscout -h https://mynightscouthost.com:1234 -s mysecret -a lm
 
-`java -jar Algo.jar -data nightscout -config ../config.properties -algo bar`
+Reads data from the given Nightscout instance and passes it to the Levenberg-Marquardt algorithm.
 
-Reads data from a Nightscout instance specified in the _config.properties_ file in the parent directory and passes it to the _bar_ algorithm.
+    java -jar Algo.jar -p file -E entries.json -T treatments.json -P profile.json -a poly
 
-`java -jar Algo.jar -data files -base /home/me/nightscoutexport -latest 2019-01-10T15:00 -oldest 2019-01-10T14:00 -algo demo`
+Reads data from the given files and passes it to the PolyCurveFitter algorithm.
 
-Reads data from disk with the base directory _/home/me/nightscoutexport_ and passes all data in the timespan of 14:00 to 15:00 from January 10, 2019 to the _demo_ algorithm.
+    java -jar Algo.jar -p nightscout -h https://mynightscouthost.com:1234 -s mysecret -H https://myothernightscouthost.com:1337 -S myothersecret --plot
+
+Reads data from the given Nightscout instance and passes it to the default algorithm. Takes calculated meals and uploads them to another Nightscout instance and opens a plot displaying the calculations.
