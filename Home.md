@@ -47,3 +47,4 @@ Travis uses [encrypted environment variables](https://docs.travis-ci.com/user/en
 * [Using the Nightscout API in your Java project](Nightscout-API#library-usage)
 * [Implementing a new algorithm](Implementing-a-new-algorithm)
 * [Implementing a new data provider](Implementing-a-new-data-provider)
+* [Mapping Nightscout data on to VaultEntry data](Mapping-Nightscout-data-on-to-VaultEntry-data)
