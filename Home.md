@@ -41,7 +41,7 @@ Travis uses [encrypted environment variables](https://docs.travis-ci.com/user/en
 
 ### Links
 
-* [Calculating unannounced meals](Algorithm)
+* [Calculating unannounced meals](Algorithm#How-our-algorithms-work)
 * [Setting up a local Nightscout server](Setting-up-a-local-Nightscout-Server)
 * [Synchronizing two Nightscout instances](Synchronizer#examples)
 * [Using the Nightscout API in your Java project](Nightscout-API#library-usage)
